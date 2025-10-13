@@ -257,8 +257,8 @@ using InputT   = float16_t;
 using OutputT  = float16_t;
 using ComputeT = float32_t;
 
-using DataLayoutA   = col_major;
-using DataLayoutB   = row_major;
+using DataLayoutA   = row_major;
+using DataLayoutB   = col_major;
 using DataLayoutC   = row_major;
 using DataLayoutLds = col_major;
 
@@ -741,6 +741,6 @@ ROCWMMA_HOST void gemm_test(uint32_t m, uint32_t n, uint32_t k, ComputeT alpha, 
 
 int main()
 {
-    gemm_test(7168, 7168, 7168, 2, 2);
+    gemm_test(2048, 7168, 256, 2, 2);
     return 0;
 }

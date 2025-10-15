@@ -196,8 +196,8 @@ using InputT   = float64_t;
 using OutputT  = float64_t;
 using ComputeT = float64_t;
 
-using DataLayoutA   = col_major;
-using DataLayoutB   = row_major;
+using DataLayoutA   = row_major;
+using DataLayoutB   = col_major;
 using DataLayoutC   = row_major;
 using DataLayoutLds = col_major;
 
@@ -258,10 +258,10 @@ using LWFragA = apply_data_layout_t<GRFragA, DataLayoutLds>;
 using LWFragB = apply_data_layout_t<apply_transpose_t<GRFragB>, DataLayoutLds>;
 
 // Transform helpers
-constexpr auto transformGRFragAToLWFragA
+ROCWMMA_DEVICE auto transformGRFragAToLWFragA
     = [](GRFragA const& grFragA) { return apply_data_layout<DataLayoutLds>(grFragA); };
 
-constexpr auto transformGRFragBToLWFragB = [](GRFragB const& grFragB) {
+ROCWMMA_DEVICE auto transformGRFragBToLWFragB = [](GRFragB const& grFragB) {
     return apply_data_layout<DataLayoutLds>(apply_transpose(grFragB));
 };
 
@@ -272,10 +272,10 @@ using LRFragA = apply_data_layout_t<MmaFragA, DataLayoutLds>;
 using LRFragB = apply_data_layout_t<apply_transpose_t<MmaFragB>, DataLayoutLds>;
 
 // Transform helpers
-constexpr auto transformLRFragAToMmaFragA
+ROCWMMA_DEVICE auto transformLRFragAToMmaFragA
     = [](LRFragA const& lrFragA) { return apply_data_layout<DataLayoutA>(lrFragA); };
 
-constexpr auto transformLRFragBToMmaFragB = [](LRFragB const& lrFragB) {
+ROCWMMA_DEVICE auto transformLRFragBToMmaFragB = [](LRFragB const& lrFragB) {
     return apply_data_layout<DataLayoutB>(apply_transpose(lrFragB));
 };
 

@@ -307,12 +307,13 @@ using LWFragA = apply_data_layout_t<GRFragA, DataLayoutLds>;
 using LWFragB = apply_data_layout_t<apply_transpose_t<GRFragB>, DataLayoutLds>;
 
 // Transform helpers
-constexpr auto transformGRFragAToLWFragA
-    = [](GRFragA const& grFragA) { return apply_data_layout<DataLayoutLds>(grFragA); };
+// ROCWMMA_DEVICE auto transformGRFragAToLWFragA
+//     = [](GRFragA const& grFragA) { return apply_data_layout<DataLayoutLds>(grFragA); 
+// };
 
-constexpr auto transformGRFragBToLWFragB = [](GRFragB const& grFragB) {
-    return apply_data_layout<DataLayoutLds>(apply_transpose(grFragB));
-};
+// ROCWMMA_DEVICE auto transformGRFragBToLWFragB = [](GRFragB const& grFragB) {
+//     return apply_data_layout<DataLayoutLds>(apply_transpose(grFragB));
+// };
 
 // Local read (mfma frags)
 // - Must match Lds data layout.
@@ -321,12 +322,12 @@ using LRFragA = apply_data_layout_t<MmaFragA, DataLayoutLds>;
 using LRFragB = apply_data_layout_t<apply_transpose_t<MmaFragB>, DataLayoutLds>;
 
 // Transform helpers
-constexpr auto transformLRFragAToMmaFragA
-    = [](LRFragA const& lrFragA) { return apply_data_layout<DataLayoutA>(lrFragA); };
+// constexpr auto transformLRFragAToMmaFragA
+//     = [](LRFragA const& lrFragA) { return apply_data_layout<DataLayoutA>(lrFragA); };
 
-constexpr auto transformLRFragBToMmaFragB = [](LRFragB const& lrFragB) {
-    return apply_data_layout<DataLayoutB>(apply_transpose(lrFragB));
-};
+// constexpr auto transformLRFragBToMmaFragB = [](LRFragB const& lrFragB) {
+//     return apply_data_layout<DataLayoutB>(apply_transpose(lrFragB));
+// };
 
 ROCWMMA_KERNEL void __launch_bounds__(256) gemm_rocwmma_d(uint32_t       m,
                                                           uint32_t       n,
@@ -417,8 +418,8 @@ ROCWMMA_KERNEL void __launch_bounds__(256) gemm_rocwmma_d(uint32_t       m,
           + LWFragBMap1d::fromMatrixCoord(make_coord2d(get<1>(localWarpOffset), 0u), ldsld);
 
     // Write prefetch to local
-    store_matrix_sync(ldsPtrLo + ldsWriteOffsetA, transformGRFragAToLWFragA(grFragA), ldsld);
-    store_matrix_sync(ldsPtrLo + ldsWriteOffsetB, transformGRFragBToLWFragB(grFragB), ldsld);
+    store_matrix_sync(ldsPtrLo + ldsWriteOffsetA, apply_data_layout<DataLayoutLds>(grFragA), ldsld);
+    store_matrix_sync(ldsPtrLo + ldsWriteOffsetB, apply_data_layout<DataLayoutLds>(apply_transpose(grFragB)), ldsld);
 
     // Initialize accumulation frags
     MmaFragAcc mmaFragAcc;
@@ -446,13 +447,13 @@ ROCWMMA_KERNEL void __launch_bounds__(256) gemm_rocwmma_d(uint32_t       m,
 
         // Matrix mult-accum(A * B)
         mma_sync(mmaFragAcc,
-                 transformLRFragAToMmaFragA(lrFragA),
-                 transformLRFragBToMmaFragB(lrFragB),
+                 apply_data_layout<DataLayoutA>(lrFragA),
+                 apply_data_layout<DataLayoutB>(apply_transpose(lrFragB)),
                  mmaFragAcc);
 
         // Write prefetch to second LDS buffer
-        store_matrix_sync(ldsPtrHi + ldsWriteOffsetA, transformGRFragAToLWFragA(grFragA), ldsld);
-        store_matrix_sync(ldsPtrHi + ldsWriteOffsetB, transformGRFragBToLWFragB(grFragB), ldsld);
+        store_matrix_sync(ldsPtrHi + ldsWriteOffsetA, apply_data_layout<DataLayoutLds>(grFragA), ldsld);
+        store_matrix_sync(ldsPtrHi + ldsWriteOffsetB,  apply_data_layout<DataLayoutLds>(apply_transpose(grFragB)), ldsld);
 
         // Make sure that all waves have finished reading / writing to lds for currentK.
         synchronize_workgroup();
@@ -476,8 +477,8 @@ ROCWMMA_KERNEL void __launch_bounds__(256) gemm_rocwmma_d(uint32_t       m,
     load_matrix_sync(lrFragA, ldsPtrLo + ldsReadOffsetA, ldsld);
     load_matrix_sync(lrFragB, ldsPtrLo + ldsReadOffsetB, ldsld);
     mma_sync(mmaFragAcc,
-             transformLRFragAToMmaFragA(lrFragA),
-             transformLRFragBToMmaFragB(lrFragB),
+             apply_data_layout<DataLayoutA>(lrFragA),
+             apply_data_layout<DataLayoutB>(apply_transpose(lrFragB)),
              mmaFragAcc);
 
     // D = alpha * accum + beta * C

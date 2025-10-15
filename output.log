@@ -1,465 +1,196 @@
--- CMake version: 3.31.6
--- CMAKE_BUILD_TYPE=Debug
--- Performing Test `__hip_fp8_e5m2` and `__hip_fp8_e4m3` - Success
--- GPU_TARGETS=gfx942
--- Found rocm_smi at /opt/rocm/include
--- rocm-cmake: Set license file to /home/roc/rocWMMA/LICENSE.md.
--- Configuring done (1.3s)
--- Generating done (0.0s)
--- Build files have been written to: /home/roc/rocWMMA/build
-root@0-4-9-gpu-mi300x1-192gb-devcloud-atl1:/home/roc/rocWMMA# cmake --build build -- -j16
-[ 50%] Built target perf_hgemm_partials
-[ 66%] Building CXX object samples/CMakeFiles/perf_hgemm.dir/perf_hgemm.cpp.o
-In file included from /home/roc/rocWMMA/samples/perf_hgemm.cpp:33:
-In file included from /home/roc/rocWMMA/library/include/rocwmma/rocwmma.hpp:29:
-In file included from /home/roc/rocWMMA/library/include/rocwmma/internal/accessors.hpp:29:
-In file included from /home/roc/rocWMMA/library/include/rocwmma/internal/accessors_impl.hpp:31:
-In file included from /home/roc/rocWMMA/library/include/rocwmma/internal/fragment_traits.hpp:30:
-In file included from /home/roc/rocWMMA/library/include/rocwmma/internal/fragment_traits_impl.hpp:30:
-In file included from /home/roc/rocWMMA/library/include/rocwmma/internal/layout/layout.hpp:270:
-In file included from /home/roc/rocWMMA/library/include/rocwmma/internal/layout/matrix_layout_impl.hpp:32:
-In file included from /home/roc/rocWMMA/library/include/rocwmma/internal/layout/layout_traits.hpp:34:
-/home/roc/rocWMMA/library/include/rocwmma/internal/layout/register_layout_traits_impl.hpp:291:19: error: no matching function for call to 'testStorageLayoutIdentity'
-  291 |                 = testStorageLayoutIdentity<Storage<MatrixLayout, DataLayout>>()
-      |                   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-/home/roc/rocWMMA/library/include/rocwmma/internal/layout/register_layout_traits_impl.hpp:393:59: note: in instantiation of static data member 'rocwmma::LayoutTraits_impl::register_layout_derived_traits<rocwmma::RegisterLayout::Storage<rocwmma::MatrixLayout::ColInlineInt<128, 16, _Float16, 16, 4>, rocwmma::detail::DataSpace<rocwmma::col_major>>>::is_valid' requested here
-  393 |                   && (traits_lhs::is_valid == traits_rhs::is_valid)
-      |                                                           ^
-/home/roc/rocWMMA/library/include/rocwmma/internal/layout/register_layout_traits_impl.hpp:456:19: note: in instantiation of function template specialization 'rocwmma::LayoutTraits_impl::testCompatibleRegisterParams<rocwmma::RegisterLayout::Storage<rocwmma::MatrixLayout::MatrixCoopLayout<rocwmma::MatrixLayout::ColOrthoInt<128, 16, _Float16, 16, 4>, 4>, rocwmma::detail::DataSpace<rocwmma::row_major>>, rocwmma::RegisterLayout::Storage<rocwmma::MatrixLayout::MatrixCoopLayout<rocwmma::MatrixLayout::ColInlineInt<128, 16, _Float16, 16, 4>, 4>, rocwmma::detail::DataSpace<rocwmma::col_major>>>' requested here
-  456 |                 = testCompatibleRegisterParams<RegisterLayoutLhs, RegisterLayoutRhs>();
-      |                   ^
-/home/roc/rocWMMA/library/include/rocwmma/internal/layout/register_layout_traits_impl.hpp:573:19: note: in instantiation of function template specialization 'rocwmma::LayoutTraits_impl::testRegisterLayoutSame<rocwmma::RegisterLayout::Storage<rocwmma::MatrixLayout::MatrixCoopLayout<rocwmma::MatrixLayout::ColOrthoInt<128, 16, _Float16, 16, 4>, 4>, rocwmma::detail::DataSpace<rocwmma::row_major>>, rocwmma::RegisterLayout::Storage<rocwmma::MatrixLayout::MatrixCoopLayout<rocwmma::MatrixLayout::ColInlineInt<128, 16, _Float16, 16, 4>, 4>, rocwmma::detail::DataSpace<rocwmma::col_major>>>' requested here
-  573 |                   testRegisterLayoutSame<RegisterLayoutLhs, RegisterLayoutRhs>()>
-      |                   ^
-/home/roc/rocWMMA/library/include/rocwmma/internal/layout/layout_traits.hpp:51:36: note: in instantiation of template class 'rocwmma::LayoutTraits_impl::is_layout_same<rocwmma::RegisterLayout::Storage<rocwmma::MatrixLayout::MatrixCoopLayout<rocwmma::MatrixLayout::ColOrthoInt<128, 16, _Float16, 16, 4>, 4>, rocwmma::detail::DataSpace<rocwmma::row_major>>, rocwmma::RegisterLayout::Storage<rocwmma::MatrixLayout::MatrixCoopLayout<rocwmma::MatrixLayout::ColInlineInt<128, 16, _Float16, 16, 4>, 4>, rocwmma::detail::DataSpace<rocwmma::col_major>>>' requested here
-   51 |     struct is_layout_same : public LayoutTraits_impl::is_layout_same<LhsLayout, RhsLayout>
-      |                                    ^
-/home/roc/rocWMMA/library/include/rocwmma/internal/layout/layout_traits.hpp:61:53: note: in instantiation of template class 'rocwmma::is_layout_same<rocwmma::RegisterLayout::Storage<rocwmma::MatrixLayout::MatrixCoopLayout<rocwmma::MatrixLayout::ColOrthoInt<128, 16, _Float16, 16, 4>, 4>, rocwmma::detail::DataSpace<rocwmma::row_major>>, rocwmma::RegisterLayout::Storage<rocwmma::MatrixLayout::MatrixCoopLayout<rocwmma::MatrixLayout::ColInlineInt<128, 16, _Float16, 16, 4>, 4>, rocwmma::detail::DataSpace<rocwmma::col_major>>>' requested here
-   61 |     constexpr static inline bool is_layout_same_v = is_layout_same<LhsLayout, RhsLayout>::value;
-      |                                                     ^
-/home/roc/rocWMMA/library/include/rocwmma/rocwmma_transforms_impl.hpp:57:35: note: in instantiation of variable template specialization 'rocwmma::is_layout_same_v<rocwmma::RegisterLayout::Storage<rocwmma::MatrixLayout::MatrixCoopLayout<rocwmma::MatrixLayout::ColOrthoInt<128, 16, _Float16, 16, 4>, 4>, rocwmma::detail::DataSpace<rocwmma::row_major>>, rocwmma::RegisterLayout::Storage<rocwmma::MatrixLayout::MatrixCoopLayout<rocwmma::MatrixLayout::ColInlineInt<128, 16, _Float16, 16, 4>, 4>, rocwmma::detail::DataSpace<rocwmma::col_major>>>' requested here
-   57 |                 else if constexpr(is_layout_same_v<SrcFragLayout, DstFragLayout>)
-      |                                   ^
-/home/roc/rocWMMA/library/include/rocwmma/rocwmma_transforms_impl.hpp:266:36: note: in instantiation of member function 'rocwmma::detail::ApplyFragmentTransform<rocwmma::fragment<rocwmma::matrix_a, 128, 128, 16, _Float16, rocwmma::row_major, rocwmma::IOScheduler::RowMajor2d<128, 2>>, rocwmma::fragment<rocwmma::matrix_a, 128, 128, 16, _Float16, rocwmma::col_major, rocwmma::IOScheduler::RowMajor2d<128, 2>>>::exec' requested here
-  266 |                 return ApplyXForm::exec(frag);
-      |                                    ^
-/home/roc/rocWMMA/library/include/rocwmma/rocwmma_transforms_impl.hpp:334:79: note: in instantiation of member function 'rocwmma::detail::ApplyDataLayout<rocwmma::fragment<rocwmma::matrix_a, 128, 128, 16, _Float16, rocwmma::row_major, rocwmma::IOScheduler::RowMajor2d<128, 2>>, rocwmma::col_major>::exec' requested here
-  334 |         return detail::template ApplyDataLayout<decay_t<FragT>, DataLayoutT>::exec(
-      |                                                                               ^
-/home/roc/rocWMMA/samples/perf_hgemm.cpp:311:43: note: in instantiation of function template specialization 'rocwmma::apply_data_layout<rocwmma::col_major, const rocwmma::fragment<rocwmma::matrix_a, 128, 128, 16, _Float16, rocwmma::row_major, rocwmma::IOScheduler::RowMajor2d<128, 2>> &>' requested here
-  311 |     = [](GRFragA const& grFragA) { return apply_data_layout<DataLayoutLds>(grFragA); };
+[ 11%] Building CXX object samples/CMakeFiles/perf_dgemm.dir/perf_dgemm.cpp.o
+[ 55%] Built target perf_hgemm_partials
+[ 77%] Built target perf_hgemm
+In file included from /home/roc/rocWMMA/samples/perf_dgemm.cpp:29:
+In file included from /opt/rocm/include/hip/hip_ext.h:25:
+In file included from /opt/rocm/include/hip/hip_runtime.h:57:
+In file included from /opt/rocm/include/hip/amd_detail/amd_hip_runtime.h:101:
+In file included from /opt/rocm/include/hip/hip_runtime_api.h:590:
+/opt/rocm/include/hip/amd_detail/host_defines.h:166:15: error: no matching function for call to 'test_returnable'
+  166 |     (decltype(test_returnable<To>(0))::value &&
+      |               ^~~~~~~~~~~~~~~~~~~
+/opt/rocm/include/hip/amd_detail/amd_hip_vector_types.h:354:68: note: in instantiation of template class '__hip_internal::is_convertible<HIP_vector_type<double, 4>, double>' requested here
+  354 |                 typename __hip_internal::enable_if<__hip_internal::is_convertible<U, T>::value>::type* = nullptr>
+      |                                                                    ^
+/opt/rocm/include/hip/amd_detail/amd_hip_vector_types.h:355:42: note: while substituting prior template arguments into non-type template parameter [with U = HIP_vector_type<double, 4>]
+  355 |       __HOST_DEVICE__ explicit constexpr HIP_vector_type(U x_) noexcept
+      |                                          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  356 |           : HIP_vector_base<T, rank>{static_cast<T>(x_)} {}
+      |           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/opt/rocm/include/hip/amd_detail/amd_hip_vector_types.h:348:12: note: while substituting deduced template arguments into function template 'HIP_vector_type' [with U = HIP_vector_type<double, 4>, $1 = (no value)]
+  348 |     struct HIP_vector_type : public HIP_vector_base<T, rank> {
+      |            ^
+/home/roc/rocWMMA/library/include/rocwmma/rocwmma.hpp:265:9: note: while declaring the implicit copy constructor for '(anonymous union at /home/roc/rocWMMA/library/include/rocwmma/rocwmma.hpp:265:9)'
+  265 |         union
+      |         ^
+/home/roc/rocWMMA/library/include/rocwmma/rocwmma.hpp:265:9: note: in instantiation of member class 'rocwmma::fragment<rocwmma::matrix_a, 64, 64, 16, double, rocwmma::row_major, rocwmma::IOScheduler::RowMajor2d<128, 2>>::(anonymous union at /home/roc/rocWMMA/library/include/rocwmma/rocwmma.hpp:265:9)' requested here
+/home/roc/rocWMMA/samples/perf_dgemm.cpp:262:43: note: in instantiation of template class 'rocwmma::fragment<rocwmma::matrix_a, 64, 64, 16, double, rocwmma::row_major, rocwmma::IOScheduler::RowMajor2d<128, 2>>' requested here
+  262 |     = [](GRFragA const& grFragA) { return apply_data_layout<DataLayoutLds>(grFragA); };
       |                                           ^
-/home/roc/rocWMMA/library/include/rocwmma/internal/layout/register_layout_traits_impl.hpp:128:46: note: candidate function not viable: call to __device__ function from __host__ function
-  128 |         ROCWMMA_DEVICE constexpr static bool testStorageLayoutIdentity()
-      |                                              ^
-/home/roc/rocWMMA/library/include/rocwmma/internal/layout/register_layout_traits_impl.hpp:455:28: error: constexpr variable 'TestCompatibleParams' must be initialized by a constant expression
-  455 |             constexpr bool TestCompatibleParams
-      |                            ^
-  456 |                 = testCompatibleRegisterParams<RegisterLayoutLhs, RegisterLayoutRhs>();
-      |                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-/home/roc/rocWMMA/library/include/rocwmma/internal/layout/register_layout_traits_impl.hpp:573:19: note: in instantiation of function template specialization 'rocwmma::LayoutTraits_impl::testRegisterLayoutSame<rocwmma::RegisterLayout::Storage<rocwmma::MatrixLayout::MatrixCoopLayout<rocwmma::MatrixLayout::ColOrthoInt<128, 16, _Float16, 16, 4>, 4>, rocwmma::detail::DataSpace<rocwmma::row_major>>, rocwmma::RegisterLayout::Storage<rocwmma::MatrixLayout::MatrixCoopLayout<rocwmma::MatrixLayout::ColInlineInt<128, 16, _Float16, 16, 4>, 4>, rocwmma::detail::DataSpace<rocwmma::col_major>>>' requested here
-  573 |                   testRegisterLayoutSame<RegisterLayoutLhs, RegisterLayoutRhs>()>
-      |                   ^
-/home/roc/rocWMMA/library/include/rocwmma/internal/layout/layout_traits.hpp:51:36: note: in instantiation of template class 'rocwmma::LayoutTraits_impl::is_layout_same<rocwmma::RegisterLayout::Storage<rocwmma::MatrixLayout::MatrixCoopLayout<rocwmma::MatrixLayout::ColOrthoInt<128, 16, _Float16, 16, 4>, 4>, rocwmma::detail::DataSpace<rocwmma::row_major>>, rocwmma::RegisterLayout::Storage<rocwmma::MatrixLayout::MatrixCoopLayout<rocwmma::MatrixLayout::ColInlineInt<128, 16, _Float16, 16, 4>, 4>, rocwmma::detail::DataSpace<rocwmma::col_major>>>' requested here
-   51 |     struct is_layout_same : public LayoutTraits_impl::is_layout_same<LhsLayout, RhsLayout>
-      |                                    ^
-/home/roc/rocWMMA/library/include/rocwmma/internal/layout/layout_traits.hpp:61:53: note: in instantiation of template class 'rocwmma::is_layout_same<rocwmma::RegisterLayout::Storage<rocwmma::MatrixLayout::MatrixCoopLayout<rocwmma::MatrixLayout::ColOrthoInt<128, 16, _Float16, 16, 4>, 4>, rocwmma::detail::DataSpace<rocwmma::row_major>>, rocwmma::RegisterLayout::Storage<rocwmma::MatrixLayout::MatrixCoopLayout<rocwmma::MatrixLayout::ColInlineInt<128, 16, _Float16, 16, 4>, 4>, rocwmma::detail::DataSpace<rocwmma::col_major>>>' requested here
-   61 |     constexpr static inline bool is_layout_same_v = is_layout_same<LhsLayout, RhsLayout>::value;
-      |                                                     ^
-/home/roc/rocWMMA/library/include/rocwmma/rocwmma_transforms_impl.hpp:57:35: note: in instantiation of variable template specialization 'rocwmma::is_layout_same_v<rocwmma::RegisterLayout::Storage<rocwmma::MatrixLayout::MatrixCoopLayout<rocwmma::MatrixLayout::ColOrthoInt<128, 16, _Float16, 16, 4>, 4>, rocwmma::detail::DataSpace<rocwmma::row_major>>, rocwmma::RegisterLayout::Storage<rocwmma::MatrixLayout::MatrixCoopLayout<rocwmma::MatrixLayout::ColInlineInt<128, 16, _Float16, 16, 4>, 4>, rocwmma::detail::DataSpace<rocwmma::col_major>>>' requested here
-   57 |                 else if constexpr(is_layout_same_v<SrcFragLayout, DstFragLayout>)
-      |                                   ^
-/home/roc/rocWMMA/library/include/rocwmma/rocwmma_transforms_impl.hpp:266:36: note: in instantiation of member function 'rocwmma::detail::ApplyFragmentTransform<rocwmma::fragment<rocwmma::matrix_a, 128, 128, 16, _Float16, rocwmma::row_major, rocwmma::IOScheduler::RowMajor2d<128, 2>>, rocwmma::fragment<rocwmma::matrix_a, 128, 128, 16, _Float16, rocwmma::col_major, rocwmma::IOScheduler::RowMajor2d<128, 2>>>::exec' requested here
-  266 |                 return ApplyXForm::exec(frag);
-      |                                    ^
-/home/roc/rocWMMA/library/include/rocwmma/rocwmma_transforms_impl.hpp:334:79: note: in instantiation of member function 'rocwmma::detail::ApplyDataLayout<rocwmma::fragment<rocwmma::matrix_a, 128, 128, 16, _Float16, rocwmma::row_major, rocwmma::IOScheduler::RowMajor2d<128, 2>>, rocwmma::col_major>::exec' requested here
-  334 |         return detail::template ApplyDataLayout<decay_t<FragT>, DataLayoutT>::exec(
-      |                                                                               ^
-/home/roc/rocWMMA/samples/perf_hgemm.cpp:311:43: note: in instantiation of function template specialization 'rocwmma::apply_data_layout<rocwmma::col_major, const rocwmma::fragment<rocwmma::matrix_a, 128, 128, 16, _Float16, rocwmma::row_major, rocwmma::IOScheduler::RowMajor2d<128, 2>> &>' requested here
-  311 |     = [](GRFragA const& grFragA) { return apply_data_layout<DataLayoutLds>(grFragA); };
+/opt/rocm/include/hip/amd_detail/host_defines.h:120:10: note: candidate function not viable: call to __host__ function from __device__ function
+  120 |     auto test_returnable(int) -> decltype(
+      |          ^
+/opt/rocm/include/hip/amd_detail/host_defines.h:123:10: note: candidate function not viable: call to __host__ function from __device__ function
+  123 |     auto test_returnable(...) -> false_type;
+      |          ^
+/opt/rocm/include/hip/amd_detail/host_defines.h:144:16: error: no matching function for call to 'try_add_rvalue_reference'
+  144 |     : decltype(try_add_rvalue_reference<T>(0)) {};
+      |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+/opt/rocm/include/hip/amd_detail/host_defines.h:147:1: note: in instantiation of template class '__hip_internal::add_rvalue_reference<HIP_vector_type<double, 4>>' requested here
+  147 | typename add_rvalue_reference<T>::type declval() noexcept;
+      | ^
+/opt/rocm/include/hip/amd_detail/host_defines.h:151:37: note: while substituting explicitly-specified template arguments into function template 'declval' 
+  151 |         void(declval<void(&)(To)>()(declval<From>())), true_type{});
+      |                                     ^
+/opt/rocm/include/hip/amd_detail/host_defines.h:167:15: note: while substituting explicitly-specified template arguments into function template 'test_implicitly_convertible' 
+  167 |      decltype(test_implicitly_convertible<From, To>(0))::value) ||
+      |               ^
+/opt/rocm/include/hip/amd_detail/amd_hip_vector_types.h:354:68: note: in instantiation of template class '__hip_internal::is_convertible<HIP_vector_type<double, 4>, double>' requested here
+  354 |                 typename __hip_internal::enable_if<__hip_internal::is_convertible<U, T>::value>::type* = nullptr>
+      |                                                                    ^
+/opt/rocm/include/hip/amd_detail/amd_hip_vector_types.h:355:42: note: while substituting prior template arguments into non-type template parameter [with U = HIP_vector_type<double, 4>]
+  355 |       __HOST_DEVICE__ explicit constexpr HIP_vector_type(U x_) noexcept
+      |                                          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  356 |           : HIP_vector_base<T, rank>{static_cast<T>(x_)} {}
+      |           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/opt/rocm/include/hip/amd_detail/amd_hip_vector_types.h:348:12: note: while substituting deduced template arguments into function template 'HIP_vector_type' [with U = HIP_vector_type<double, 4>, $1 = (no value)]
+  348 |     struct HIP_vector_type : public HIP_vector_base<T, rank> {
+      |            ^
+/home/roc/rocWMMA/library/include/rocwmma/rocwmma.hpp:265:9: note: while declaring the implicit copy constructor for '(anonymous union at /home/roc/rocWMMA/library/include/rocwmma/rocwmma.hpp:265:9)'
+  265 |         union
+      |         ^
+/home/roc/rocWMMA/library/include/rocwmma/rocwmma.hpp:265:9: note: in instantiation of member class 'rocwmma::fragment<rocwmma::matrix_a, 64, 64, 16, double, rocwmma::row_major, rocwmma::IOScheduler::RowMajor2d<128, 2>>::(anonymous union at /home/roc/rocWMMA/library/include/rocwmma/rocwmma.hpp:265:9)' requested here
+/home/roc/rocWMMA/samples/perf_dgemm.cpp:262:43: note: in instantiation of template class 'rocwmma::fragment<rocwmma::matrix_a, 64, 64, 16, double, rocwmma::row_major, rocwmma::IOScheduler::RowMajor2d<128, 2>>' requested here
+  262 |     = [](GRFragA const& grFragA) { return apply_data_layout<DataLayoutLds>(grFragA); };
       |                                           ^
-In file included from /home/roc/rocWMMA/samples/perf_hgemm.cpp:33:
-In file included from /home/roc/rocWMMA/library/include/rocwmma/rocwmma.hpp:29:
-In file included from /home/roc/rocWMMA/library/include/rocwmma/internal/accessors.hpp:29:
-In file included from /home/roc/rocWMMA/library/include/rocwmma/internal/accessors_impl.hpp:31:
-In file included from /home/roc/rocWMMA/library/include/rocwmma/internal/fragment_traits.hpp:30:
-In file included from /home/roc/rocWMMA/library/include/rocwmma/internal/fragment_traits_impl.hpp:30:
-In file included from /home/roc/rocWMMA/library/include/rocwmma/internal/layout/layout.hpp:270:
-In file included from /home/roc/rocWMMA/library/include/rocwmma/internal/layout/matrix_layout_impl.hpp:32:
-In file included from /home/roc/rocWMMA/library/include/rocwmma/internal/layout/layout_traits.hpp:34:
-/home/roc/rocWMMA/library/include/rocwmma/internal/layout/register_layout_traits_impl.hpp:573:19: error: non-type template argument is not a constant expression
-  573 |                   testRegisterLayoutSame<RegisterLayoutLhs, RegisterLayoutRhs>()>
-      |                   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-/home/roc/rocWMMA/library/include/rocwmma/internal/layout/layout_traits.hpp:51:36: note: in instantiation of template class 'rocwmma::LayoutTraits_impl::is_layout_same<rocwmma::RegisterLayout::Storage<rocwmma::MatrixLayout::MatrixCoopLayout<rocwmma::MatrixLayout::ColOrthoInt<128, 16, _Float16, 16, 4>, 4>, rocwmma::detail::DataSpace<rocwmma::row_major>>, rocwmma::RegisterLayout::Storage<rocwmma::MatrixLayout::MatrixCoopLayout<rocwmma::MatrixLayout::ColInlineInt<128, 16, _Float16, 16, 4>, 4>, rocwmma::detail::DataSpace<rocwmma::col_major>>>' requested here
-   51 |     struct is_layout_same : public LayoutTraits_impl::is_layout_same<LhsLayout, RhsLayout>
-      |                                    ^
-/home/roc/rocWMMA/library/include/rocwmma/internal/layout/layout_traits.hpp:61:53: note: in instantiation of template class 'rocwmma::is_layout_same<rocwmma::RegisterLayout::Storage<rocwmma::MatrixLayout::MatrixCoopLayout<rocwmma::MatrixLayout::ColOrthoInt<128, 16, _Float16, 16, 4>, 4>, rocwmma::detail::DataSpace<rocwmma::row_major>>, rocwmma::RegisterLayout::Storage<rocwmma::MatrixLayout::MatrixCoopLayout<rocwmma::MatrixLayout::ColInlineInt<128, 16, _Float16, 16, 4>, 4>, rocwmma::detail::DataSpace<rocwmma::col_major>>>' requested here
-   61 |     constexpr static inline bool is_layout_same_v = is_layout_same<LhsLayout, RhsLayout>::value;
-      |                                                     ^
-/home/roc/rocWMMA/library/include/rocwmma/rocwmma_transforms_impl.hpp:57:35: note: in instantiation of variable template specialization 'rocwmma::is_layout_same_v<rocwmma::RegisterLayout::Storage<rocwmma::MatrixLayout::MatrixCoopLayout<rocwmma::MatrixLayout::ColOrthoInt<128, 16, _Float16, 16, 4>, 4>, rocwmma::detail::DataSpace<rocwmma::row_major>>, rocwmma::RegisterLayout::Storage<rocwmma::MatrixLayout::MatrixCoopLayout<rocwmma::MatrixLayout::ColInlineInt<128, 16, _Float16, 16, 4>, 4>, rocwmma::detail::DataSpace<rocwmma::col_major>>>' requested here
-   57 |                 else if constexpr(is_layout_same_v<SrcFragLayout, DstFragLayout>)
-      |                                   ^
-/home/roc/rocWMMA/library/include/rocwmma/rocwmma_transforms_impl.hpp:266:36: note: in instantiation of member function 'rocwmma::detail::ApplyFragmentTransform<rocwmma::fragment<rocwmma::matrix_a, 128, 128, 16, _Float16, rocwmma::row_major, rocwmma::IOScheduler::RowMajor2d<128, 2>>, rocwmma::fragment<rocwmma::matrix_a, 128, 128, 16, _Float16, rocwmma::col_major, rocwmma::IOScheduler::RowMajor2d<128, 2>>>::exec' requested here
-  266 |                 return ApplyXForm::exec(frag);
-      |                                    ^
-/home/roc/rocWMMA/library/include/rocwmma/rocwmma_transforms_impl.hpp:334:79: note: in instantiation of member function 'rocwmma::detail::ApplyDataLayout<rocwmma::fragment<rocwmma::matrix_a, 128, 128, 16, _Float16, rocwmma::row_major, rocwmma::IOScheduler::RowMajor2d<128, 2>>, rocwmma::col_major>::exec' requested here
-  334 |         return detail::template ApplyDataLayout<decay_t<FragT>, DataLayoutT>::exec(
-      |                                                                               ^
-/home/roc/rocWMMA/samples/perf_hgemm.cpp:311:43: note: in instantiation of function template specialization 'rocwmma::apply_data_layout<rocwmma::col_major, const rocwmma::fragment<rocwmma::matrix_a, 128, 128, 16, _Float16, rocwmma::row_major, rocwmma::IOScheduler::RowMajor2d<128, 2>> &>' requested here
-  311 |     = [](GRFragA const& grFragA) { return apply_data_layout<DataLayoutLds>(grFragA); };
+/opt/rocm/include/hip/amd_detail/host_defines.h:134:10: note: candidate function not viable: call to __host__ function from __device__ function
+  134 |     auto try_add_rvalue_reference(int) -> type_identity<T&&>;
+      |          ^
+/opt/rocm/include/hip/amd_detail/host_defines.h:136:10: note: candidate function not viable: call to __host__ function from __device__ function
+  136 |     auto try_add_rvalue_reference(...) -> type_identity<T>;
+      |          ^
+/opt/rocm/include/hip/amd_detail/host_defines.h:167:15: error: no matching function for call to 'test_implicitly_convertible'
+  167 |      decltype(test_implicitly_convertible<From, To>(0))::value) ||
+      |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/opt/rocm/include/hip/amd_detail/amd_hip_vector_types.h:354:68: note: in instantiation of template class '__hip_internal::is_convertible<HIP_vector_type<double, 4>, double>' requested here
+  354 |                 typename __hip_internal::enable_if<__hip_internal::is_convertible<U, T>::value>::type* = nullptr>
+      |                                                                    ^
+/opt/rocm/include/hip/amd_detail/amd_hip_vector_types.h:355:42: note: while substituting prior template arguments into non-type template parameter [with U = HIP_vector_type<double, 4>]
+  355 |       __HOST_DEVICE__ explicit constexpr HIP_vector_type(U x_) noexcept
+      |                                          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  356 |           : HIP_vector_base<T, rank>{static_cast<T>(x_)} {}
+      |           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/opt/rocm/include/hip/amd_detail/amd_hip_vector_types.h:348:12: note: while substituting deduced template arguments into function template 'HIP_vector_type' [with U = HIP_vector_type<double, 4>, $1 = (no value)]
+  348 |     struct HIP_vector_type : public HIP_vector_base<T, rank> {
+      |            ^
+/home/roc/rocWMMA/library/include/rocwmma/rocwmma.hpp:265:9: note: while declaring the implicit copy constructor for '(anonymous union at /home/roc/rocWMMA/library/include/rocwmma/rocwmma.hpp:265:9)'
+  265 |         union
+      |         ^
+/home/roc/rocWMMA/library/include/rocwmma/rocwmma.hpp:265:9: note: in instantiation of member class 'rocwmma::fragment<rocwmma::matrix_a, 64, 64, 16, double, rocwmma::row_major, rocwmma::IOScheduler::RowMajor2d<128, 2>>::(anonymous union at /home/roc/rocWMMA/library/include/rocwmma/rocwmma.hpp:265:9)' requested here
+/home/roc/rocWMMA/samples/perf_dgemm.cpp:262:43: note: in instantiation of template class 'rocwmma::fragment<rocwmma::matrix_a, 64, 64, 16, double, rocwmma::row_major, rocwmma::IOScheduler::RowMajor2d<128, 2>>' requested here
+  262 |     = [](GRFragA const& grFragA) { return apply_data_layout<DataLayoutLds>(grFragA); };
       |                                           ^
-In file included from /home/roc/rocWMMA/samples/perf_hgemm.cpp:33:
-In file included from /home/roc/rocWMMA/library/include/rocwmma/rocwmma.hpp:350:
-In file included from /home/roc/rocWMMA/library/include/rocwmma/rocwmma_impl.hpp:30:
-In file included from /home/roc/rocWMMA/library/include/rocwmma/rocwmma_transforms.hpp:30:
-/home/roc/rocWMMA/library/include/rocwmma/rocwmma_transforms_impl.hpp:57:35: error: reference to __host__ variable 'is_layout_same_v<rocwmma::RegisterLayout::Storage<rocwmma::MatrixLayout::MatrixCoopLayout<rocwmma::MatrixLayout::ColOrthoInt<128, 16, _Float16, 16, 4>, 4>, rocwmma::detail::DataSpace<rocwmma::row_major>>, rocwmma::RegisterLayout::Storage<rocwmma::MatrixLayout::MatrixCoopLayout<rocwmma::MatrixLayout::ColInlineInt<128, 16, _Float16, 16, 4>, 4>, rocwmma::detail::DataSpace<rocwmma::col_major>>>' in __device__ function
-   57 |                 else if constexpr(is_layout_same_v<SrcFragLayout, DstFragLayout>)
-      |                                   ^
-/home/roc/rocWMMA/library/include/rocwmma/rocwmma_transforms_impl.hpp:266:36: note: in instantiation of member function 'rocwmma::detail::ApplyFragmentTransform<rocwmma::fragment<rocwmma::matrix_a, 128, 128, 16, _Float16, rocwmma::row_major, rocwmma::IOScheduler::RowMajor2d<128, 2>>, rocwmma::fragment<rocwmma::matrix_a, 128, 128, 16, _Float16, rocwmma::col_major, rocwmma::IOScheduler::RowMajor2d<128, 2>>>::exec' requested here
-  266 |                 return ApplyXForm::exec(frag);
-      |                                    ^
-/home/roc/rocWMMA/library/include/rocwmma/rocwmma_transforms_impl.hpp:334:79: note: in instantiation of member function 'rocwmma::detail::ApplyDataLayout<rocwmma::fragment<rocwmma::matrix_a, 128, 128, 16, _Float16, rocwmma::row_major, rocwmma::IOScheduler::RowMajor2d<128, 2>>, rocwmma::col_major>::exec' requested here
-  334 |         return detail::template ApplyDataLayout<decay_t<FragT>, DataLayoutT>::exec(
-      |                                                                               ^
-/home/roc/rocWMMA/samples/perf_hgemm.cpp:311:43: note: in instantiation of function template specialization 'rocwmma::apply_data_layout<rocwmma::col_major, const rocwmma::fragment<rocwmma::matrix_a, 128, 128, 16, _Float16, rocwmma::row_major, rocwmma::IOScheduler::RowMajor2d<128, 2>> &>' requested here
-  311 |     = [](GRFragA const& grFragA) { return apply_data_layout<DataLayoutLds>(grFragA); };
+/opt/rocm/include/hip/amd_detail/host_defines.h:150:10: note: candidate template ignored: substitution failure [with From = HIP_vector_type<double, 4>, To = double]: no matching function for call to 'declval'
+  150 |     auto test_implicitly_convertible(int) -> decltype(
+      |          ^
+  151 |         void(declval<void(&)(To)>()(declval<From>())), true_type{});
+      |                                     ~~~~~~~
+/opt/rocm/include/hip/amd_detail/host_defines.h:154:10: note: candidate function not viable: call to __host__ function from __device__ function
+  154 |     auto test_implicitly_convertible(...) -> false_type;
+      |          ^
+/opt/rocm/include/hip/amd_detail/host_defines.h:166:15: error: no matching function for call to 'test_returnable'
+  166 |     (decltype(test_returnable<To>(0))::value &&
+      |               ^~~~~~~~~~~~~~~~~~~
+/opt/rocm/include/hip/amd_detail/amd_hip_vector_types.h:354:68: note: in instantiation of template class '__hip_internal::is_convertible<HIP_vector_type<double, 8>, double>' requested here
+  354 |                 typename __hip_internal::enable_if<__hip_internal::is_convertible<U, T>::value>::type* = nullptr>
+      |                                                                    ^
+/opt/rocm/include/hip/amd_detail/amd_hip_vector_types.h:355:42: note: while substituting prior template arguments into non-type template parameter [with U = HIP_vector_type<double, 8>]
+  355 |       __HOST_DEVICE__ explicit constexpr HIP_vector_type(U x_) noexcept
+      |                                          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  356 |           : HIP_vector_base<T, rank>{static_cast<T>(x_)} {}
+      |           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/opt/rocm/include/hip/amd_detail/amd_hip_vector_types.h:348:12: note: while substituting deduced template arguments into function template 'HIP_vector_type' [with U = HIP_vector_type<double, 8>, $1 = (no value)]
+  348 |     struct HIP_vector_type : public HIP_vector_base<T, rank> {
+      |            ^
+/home/roc/rocWMMA/library/include/rocwmma/rocwmma.hpp:265:9: note: while declaring the implicit copy constructor for '(anonymous union at /home/roc/rocWMMA/library/include/rocwmma/rocwmma.hpp:265:9)'
+  265 |         union
+      |         ^
+/home/roc/rocWMMA/library/include/rocwmma/rocwmma.hpp:265:9: note: in instantiation of member class 'rocwmma::fragment<rocwmma::matrix_a, 32, 32, 16, double, rocwmma::col_major>::(anonymous union at /home/roc/rocWMMA/library/include/rocwmma/rocwmma.hpp:265:9)' requested here
+/home/roc/rocWMMA/samples/perf_dgemm.cpp:276:43: note: in instantiation of template class 'rocwmma::fragment<rocwmma::matrix_a, 32, 32, 16, double, rocwmma::col_major>' requested here
+  276 |     = [](LRFragA const& lrFragA) { return apply_data_layout<DataLayoutA>(lrFragA); };
       |                                           ^
-/home/roc/rocWMMA/library/include/rocwmma/internal/layout/layout_traits.hpp:61:34: note: const variable cannot be emitted on device side due to dynamic initialization
-   61 |     constexpr static inline bool is_layout_same_v = is_layout_same<LhsLayout, RhsLayout>::value;
-      |                                  ^
-In file included from /home/roc/rocWMMA/samples/perf_hgemm.cpp:33:
-In file included from /home/roc/rocWMMA/library/include/rocwmma/rocwmma.hpp:29:
-In file included from /home/roc/rocWMMA/library/include/rocwmma/internal/accessors.hpp:29:
-In file included from /home/roc/rocWMMA/library/include/rocwmma/internal/accessors_impl.hpp:31:
-In file included from /home/roc/rocWMMA/library/include/rocwmma/internal/fragment_traits.hpp:30:
-In file included from /home/roc/rocWMMA/library/include/rocwmma/internal/fragment_traits_impl.hpp:30:
-In file included from /home/roc/rocWMMA/library/include/rocwmma/internal/layout/layout.hpp:270:
-In file included from /home/roc/rocWMMA/library/include/rocwmma/internal/layout/matrix_layout_impl.hpp:32:
-In file included from /home/roc/rocWMMA/library/include/rocwmma/internal/layout/layout_traits.hpp:34:
-/home/roc/rocWMMA/library/include/rocwmma/internal/layout/register_layout_traits_impl.hpp:497:28: error: constexpr variable 'TestNotSame' must be initialized by a constant expression
-  497 |             constexpr bool TestNotSame
-      |                            ^
-  498 |                 = !testRegisterLayoutSame<RegisterLayoutLhs, RegisterLayoutRhs>();
-      |                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-/home/roc/rocWMMA/library/include/rocwmma/internal/layout/register_layout_traits_impl.hpp:585:19: note: in instantiation of function template specialization 'rocwmma::LayoutTraits_impl::testRegisterLayoutOrthogonal<rocwmma::RegisterLayout::Storage<rocwmma::MatrixLayout::MatrixCoopLayout<rocwmma::MatrixLayout::ColOrthoInt<128, 16, _Float16, 16, 4>, 4>, rocwmma::detail::DataSpace<rocwmma::row_major>>, rocwmma::RegisterLayout::Storage<rocwmma::MatrixLayout::MatrixCoopLayout<rocwmma::MatrixLayout::ColInlineInt<128, 16, _Float16, 16, 4>, 4>, rocwmma::detail::DataSpace<rocwmma::col_major>>>' requested here
-  585 |                   testRegisterLayoutOrthogonal<RegisterLayoutLhs, RegisterLayoutRhs>()>
-      |                   ^
-/home/roc/rocWMMA/library/include/rocwmma/internal/layout/layout_traits.hpp:75:18: note: in instantiation of template class 'rocwmma::LayoutTraits_impl::is_layout_orthogonal<rocwmma::RegisterLayout::Storage<rocwmma::MatrixLayout::MatrixCoopLayout<rocwmma::MatrixLayout::ColOrthoInt<128, 16, _Float16, 16, 4>, 4>, rocwmma::detail::DataSpace<rocwmma::row_major>>, rocwmma::RegisterLayout::Storage<rocwmma::MatrixLayout::MatrixCoopLayout<rocwmma::MatrixLayout::ColInlineInt<128, 16, _Float16, 16, 4>, 4>, rocwmma::detail::DataSpace<rocwmma::col_major>>>' requested here
-   75 |         : public LayoutTraits_impl::is_layout_orthogonal<LhsLayout, RhsLayout>
-      |                  ^
-/home/roc/rocWMMA/library/include/rocwmma/internal/layout/layout_traits.hpp:86:11: note: in instantiation of template class 'rocwmma::is_layout_orthogonal<rocwmma::RegisterLayout::Storage<rocwmma::MatrixLayout::MatrixCoopLayout<rocwmma::MatrixLayout::ColOrthoInt<128, 16, _Float16, 16, 4>, 4>, rocwmma::detail::DataSpace<rocwmma::row_major>>, rocwmma::RegisterLayout::Storage<rocwmma::MatrixLayout::MatrixCoopLayout<rocwmma::MatrixLayout::ColInlineInt<128, 16, _Float16, 16, 4>, 4>, rocwmma::detail::DataSpace<rocwmma::col_major>>>' requested here
-   86 |         = is_layout_orthogonal<LhsLayout, RhsLayout>::value;
-      |           ^
-/home/roc/rocWMMA/library/include/rocwmma/internal/layout/register_layout_transforms_impl.hpp:458:115: note: in instantiation of variable template specialization 'rocwmma::is_layout_orthogonal_v<rocwmma::RegisterLayout::Storage<rocwmma::MatrixLayout::MatrixCoopLayout<rocwmma::MatrixLayout::ColOrthoInt<128, 16, _Float16, 16, 4>, 4>, rocwmma::detail::DataSpace<rocwmma::row_major>>, rocwmma::RegisterLayout::Storage<rocwmma::MatrixLayout::MatrixCoopLayout<rocwmma::MatrixLayout::ColInlineInt<128, 16, _Float16, 16, 4>, 4>, rocwmma::detail::DataSpace<rocwmma::col_major>>>' requested here
-  458 |                     RegisterLayoutRhs> && (!traits_lhs::is_register_layout || !traits_rhs::is_register_layout || !is_layout_orthogonal_v<RegisterLayoutLhs, RegisterLayoutRhs>)>>
-      |                                                                                                                   ^
-/home/roc/rocWMMA/library/include/rocwmma/rocwmma_transforms_impl.hpp:74:38: note: during template argument deduction for class template partial specialization 'register_layout_transform<RegisterLayoutLhs, RegisterLayoutRhs, enable_if_t<!is_layout_same_v<RegisterLayoutLhs, RegisterLayoutRhs> && (!register_layout_traits<RegisterLayoutLhs>::is_register_layout || !register_layout_traits<RegisterLayoutRhs>::is_register_layout || !is_layout_orthogonal_v<RegisterLayoutLhs, RegisterLayoutRhs>)>>' [with RegisterLayoutLhs = rocwmma::RegisterLayout::Storage<rocwmma::MatrixLayout::MatrixCoopLayout<rocwmma::MatrixLayout::ColOrthoInt<128, 16, _Float16, 16, 4>, 4>, rocwmma::detail::DataSpace<rocwmma::row_major>>, RegisterLayoutRhs = rocwmma::RegisterLayout::Storage<rocwmma::MatrixLayout::MatrixCoopLayout<rocwmma::MatrixLayout::ColInlineInt<128, 16, _Float16, 16, 4>, 4>, rocwmma::detail::DataSpace<rocwmma::col_major>>]
-   74 |                     result.mAccess = register_layout_transform<SrcFragLayout, DstFragLayout>::exec(
-      |                                      ^
-/home/roc/rocWMMA/library/include/rocwmma/rocwmma_transforms_impl.hpp:74:38: note: in instantiation of template class 'rocwmma::LayoutTransforms_impl::register_layout_transform<rocwmma::RegisterLayout::Storage<rocwmma::MatrixLayout::MatrixCoopLayout<rocwmma::MatrixLayout::ColOrthoInt<128, 16, _Float16, 16, 4>, 4>, rocwmma::detail::DataSpace<rocwmma::row_major>>, rocwmma::RegisterLayout::Storage<rocwmma::MatrixLayout::MatrixCoopLayout<rocwmma::MatrixLayout::ColInlineInt<128, 16, _Float16, 16, 4>, 4>, rocwmma::detail::DataSpace<rocwmma::col_major>>>' requested here
-/home/roc/rocWMMA/library/include/rocwmma/rocwmma_transforms_impl.hpp:266:36: note: in instantiation of member function 'rocwmma::detail::ApplyFragmentTransform<rocwmma::fragment<rocwmma::matrix_a, 128, 128, 16, _Float16, rocwmma::row_major, rocwmma::IOScheduler::RowMajor2d<128, 2>>, rocwmma::fragment<rocwmma::matrix_a, 128, 128, 16, _Float16, rocwmma::col_major, rocwmma::IOScheduler::RowMajor2d<128, 2>>>::exec' requested here
-  266 |                 return ApplyXForm::exec(frag);
-      |                                    ^
-/home/roc/rocWMMA/library/include/rocwmma/rocwmma_transforms_impl.hpp:334:79: note: in instantiation of member function 'rocwmma::detail::ApplyDataLayout<rocwmma::fragment<rocwmma::matrix_a, 128, 128, 16, _Float16, rocwmma::row_major, rocwmma::IOScheduler::RowMajor2d<128, 2>>, rocwmma::col_major>::exec' requested here
-  334 |         return detail::template ApplyDataLayout<decay_t<FragT>, DataLayoutT>::exec(
-      |                                                                               ^
-/home/roc/rocWMMA/samples/perf_hgemm.cpp:311:43: note: in instantiation of function template specialization 'rocwmma::apply_data_layout<rocwmma::col_major, const rocwmma::fragment<rocwmma::matrix_a, 128, 128, 16, _Float16, rocwmma::row_major, rocwmma::IOScheduler::RowMajor2d<128, 2>> &>' requested here
-  311 |     = [](GRFragA const& grFragA) { return apply_data_layout<DataLayoutLds>(grFragA); };
+/opt/rocm/include/hip/amd_detail/host_defines.h:120:10: note: candidate function not viable: call to __host__ function from __device__ function
+  120 |     auto test_returnable(int) -> decltype(
+      |          ^
+/opt/rocm/include/hip/amd_detail/host_defines.h:123:10: note: candidate function not viable: call to __host__ function from __device__ function
+  123 |     auto test_returnable(...) -> false_type;
+      |          ^
+/opt/rocm/include/hip/amd_detail/host_defines.h:144:16: error: no matching function for call to 'try_add_rvalue_reference'
+  144 |     : decltype(try_add_rvalue_reference<T>(0)) {};
+      |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+/opt/rocm/include/hip/amd_detail/host_defines.h:147:1: note: in instantiation of template class '__hip_internal::add_rvalue_reference<HIP_vector_type<double, 8>>' requested here
+  147 | typename add_rvalue_reference<T>::type declval() noexcept;
+      | ^
+/opt/rocm/include/hip/amd_detail/host_defines.h:151:37: note: while substituting explicitly-specified template arguments into function template 'declval' 
+  151 |         void(declval<void(&)(To)>()(declval<From>())), true_type{});
+      |                                     ^
+/opt/rocm/include/hip/amd_detail/host_defines.h:167:15: note: while substituting explicitly-specified template arguments into function template 'test_implicitly_convertible' 
+  167 |      decltype(test_implicitly_convertible<From, To>(0))::value) ||
+      |               ^
+/opt/rocm/include/hip/amd_detail/amd_hip_vector_types.h:354:68: note: in instantiation of template class '__hip_internal::is_convertible<HIP_vector_type<double, 8>, double>' requested here
+  354 |                 typename __hip_internal::enable_if<__hip_internal::is_convertible<U, T>::value>::type* = nullptr>
+      |                                                                    ^
+/opt/rocm/include/hip/amd_detail/amd_hip_vector_types.h:355:42: note: while substituting prior template arguments into non-type template parameter [with U = HIP_vector_type<double, 8>]
+  355 |       __HOST_DEVICE__ explicit constexpr HIP_vector_type(U x_) noexcept
+      |                                          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  356 |           : HIP_vector_base<T, rank>{static_cast<T>(x_)} {}
+      |           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/opt/rocm/include/hip/amd_detail/amd_hip_vector_types.h:348:12: note: while substituting deduced template arguments into function template 'HIP_vector_type' [with U = HIP_vector_type<double, 8>, $1 = (no value)]
+  348 |     struct HIP_vector_type : public HIP_vector_base<T, rank> {
+      |            ^
+/home/roc/rocWMMA/library/include/rocwmma/rocwmma.hpp:265:9: note: while declaring the implicit copy constructor for '(anonymous union at /home/roc/rocWMMA/library/include/rocwmma/rocwmma.hpp:265:9)'
+  265 |         union
+      |         ^
+/home/roc/rocWMMA/library/include/rocwmma/rocwmma.hpp:265:9: note: in instantiation of member class 'rocwmma::fragment<rocwmma::matrix_a, 32, 32, 16, double, rocwmma::col_major>::(anonymous union at /home/roc/rocWMMA/library/include/rocwmma/rocwmma.hpp:265:9)' requested here
+/home/roc/rocWMMA/samples/perf_dgemm.cpp:276:43: note: in instantiation of template class 'rocwmma::fragment<rocwmma::matrix_a, 32, 32, 16, double, rocwmma::col_major>' requested here
+  276 |     = [](LRFragA const& lrFragA) { return apply_data_layout<DataLayoutA>(lrFragA); };
       |                                           ^
-In file included from /home/roc/rocWMMA/samples/perf_hgemm.cpp:33:
-In file included from /home/roc/rocWMMA/library/include/rocwmma/rocwmma.hpp:29:
-In file included from /home/roc/rocWMMA/library/include/rocwmma/internal/accessors.hpp:29:
-In file included from /home/roc/rocWMMA/library/include/rocwmma/internal/accessors_impl.hpp:31:
-In file included from /home/roc/rocWMMA/library/include/rocwmma/internal/fragment_traits.hpp:30:
-In file included from /home/roc/rocWMMA/library/include/rocwmma/internal/fragment_traits_impl.hpp:30:
-In file included from /home/roc/rocWMMA/library/include/rocwmma/internal/layout/layout.hpp:270:
-In file included from /home/roc/rocWMMA/library/include/rocwmma/internal/layout/matrix_layout_impl.hpp:32:
-In file included from /home/roc/rocWMMA/library/include/rocwmma/internal/layout/layout_traits.hpp:34:
-/home/roc/rocWMMA/library/include/rocwmma/internal/layout/register_layout_traits_impl.hpp:500:28: error: constexpr variable 'TestCompatibleParams' must be initialized by a constant expression
-  500 |             constexpr bool TestCompatibleParams
-      |                            ^
-  501 |                 = testCompatibleRegisterParams<RegisterLayoutLhs, RegisterLayoutRhs>();
-      |                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-/home/roc/rocWMMA/library/include/rocwmma/internal/layout/register_layout_traits_impl.hpp:585:19: error: non-type template argument is not a constant expression
-  585 |                   testRegisterLayoutOrthogonal<RegisterLayoutLhs, RegisterLayoutRhs>()>
-      |                   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-/home/roc/rocWMMA/library/include/rocwmma/internal/layout/layout_traits.hpp:75:18: note: in instantiation of template class 'rocwmma::LayoutTraits_impl::is_layout_orthogonal<rocwmma::RegisterLayout::Storage<rocwmma::MatrixLayout::MatrixCoopLayout<rocwmma::MatrixLayout::ColOrthoInt<128, 16, _Float16, 16, 4>, 4>, rocwmma::detail::DataSpace<rocwmma::row_major>>, rocwmma::RegisterLayout::Storage<rocwmma::MatrixLayout::MatrixCoopLayout<rocwmma::MatrixLayout::ColInlineInt<128, 16, _Float16, 16, 4>, 4>, rocwmma::detail::DataSpace<rocwmma::col_major>>>' requested here
-   75 |         : public LayoutTraits_impl::is_layout_orthogonal<LhsLayout, RhsLayout>
-      |                  ^
-/home/roc/rocWMMA/library/include/rocwmma/internal/layout/layout_traits.hpp:86:11: note: in instantiation of template class 'rocwmma::is_layout_orthogonal<rocwmma::RegisterLayout::Storage<rocwmma::MatrixLayout::MatrixCoopLayout<rocwmma::MatrixLayout::ColOrthoInt<128, 16, _Float16, 16, 4>, 4>, rocwmma::detail::DataSpace<rocwmma::row_major>>, rocwmma::RegisterLayout::Storage<rocwmma::MatrixLayout::MatrixCoopLayout<rocwmma::MatrixLayout::ColInlineInt<128, 16, _Float16, 16, 4>, 4>, rocwmma::detail::DataSpace<rocwmma::col_major>>>' requested here
-   86 |         = is_layout_orthogonal<LhsLayout, RhsLayout>::value;
-      |           ^
-/home/roc/rocWMMA/library/include/rocwmma/internal/layout/register_layout_transforms_impl.hpp:458:115: note: in instantiation of variable template specialization 'rocwmma::is_layout_orthogonal_v<rocwmma::RegisterLayout::Storage<rocwmma::MatrixLayout::MatrixCoopLayout<rocwmma::MatrixLayout::ColOrthoInt<128, 16, _Float16, 16, 4>, 4>, rocwmma::detail::DataSpace<rocwmma::row_major>>, rocwmma::RegisterLayout::Storage<rocwmma::MatrixLayout::MatrixCoopLayout<rocwmma::MatrixLayout::ColInlineInt<128, 16, _Float16, 16, 4>, 4>, rocwmma::detail::DataSpace<rocwmma::col_major>>>' requested here
-  458 |                     RegisterLayoutRhs> && (!traits_lhs::is_register_layout || !traits_rhs::is_register_layout || !is_layout_orthogonal_v<RegisterLayoutLhs, RegisterLayoutRhs>)>>
-      |                                                                                                                   ^
-/home/roc/rocWMMA/library/include/rocwmma/rocwmma_transforms_impl.hpp:74:38: note: during template argument deduction for class template partial specialization 'register_layout_transform<RegisterLayoutLhs, RegisterLayoutRhs, enable_if_t<!is_layout_same_v<RegisterLayoutLhs, RegisterLayoutRhs> && (!register_layout_traits<RegisterLayoutLhs>::is_register_layout || !register_layout_traits<RegisterLayoutRhs>::is_register_layout || !is_layout_orthogonal_v<RegisterLayoutLhs, RegisterLayoutRhs>)>>' [with RegisterLayoutLhs = rocwmma::RegisterLayout::Storage<rocwmma::MatrixLayout::MatrixCoopLayout<rocwmma::MatrixLayout::ColOrthoInt<128, 16, _Float16, 16, 4>, 4>, rocwmma::detail::DataSpace<rocwmma::row_major>>, RegisterLayoutRhs = rocwmma::RegisterLayout::Storage<rocwmma::MatrixLayout::MatrixCoopLayout<rocwmma::MatrixLayout::ColInlineInt<128, 16, _Float16, 16, 4>, 4>, rocwmma::detail::DataSpace<rocwmma::col_major>>]
-   74 |                     result.mAccess = register_layout_transform<SrcFragLayout, DstFragLayout>::exec(
-      |                                      ^
-/home/roc/rocWMMA/library/include/rocwmma/rocwmma_transforms_impl.hpp:74:38: note: in instantiation of template class 'rocwmma::LayoutTransforms_impl::register_layout_transform<rocwmma::RegisterLayout::Storage<rocwmma::MatrixLayout::MatrixCoopLayout<rocwmma::MatrixLayout::ColOrthoInt<128, 16, _Float16, 16, 4>, 4>, rocwmma::detail::DataSpace<rocwmma::row_major>>, rocwmma::RegisterLayout::Storage<rocwmma::MatrixLayout::MatrixCoopLayout<rocwmma::MatrixLayout::ColInlineInt<128, 16, _Float16, 16, 4>, 4>, rocwmma::detail::DataSpace<rocwmma::col_major>>>' requested here
-/home/roc/rocWMMA/library/include/rocwmma/rocwmma_transforms_impl.hpp:266:36: note: in instantiation of member function 'rocwmma::detail::ApplyFragmentTransform<rocwmma::fragment<rocwmma::matrix_a, 128, 128, 16, _Float16, rocwmma::row_major, rocwmma::IOScheduler::RowMajor2d<128, 2>>, rocwmma::fragment<rocwmma::matrix_a, 128, 128, 16, _Float16, rocwmma::col_major, rocwmma::IOScheduler::RowMajor2d<128, 2>>>::exec' requested here
-  266 |                 return ApplyXForm::exec(frag);
-      |                                    ^
-/home/roc/rocWMMA/library/include/rocwmma/rocwmma_transforms_impl.hpp:334:79: note: in instantiation of member function 'rocwmma::detail::ApplyDataLayout<rocwmma::fragment<rocwmma::matrix_a, 128, 128, 16, _Float16, rocwmma::row_major, rocwmma::IOScheduler::RowMajor2d<128, 2>>, rocwmma::col_major>::exec' requested here
-  334 |         return detail::template ApplyDataLayout<decay_t<FragT>, DataLayoutT>::exec(
-      |                                                                               ^
-/home/roc/rocWMMA/samples/perf_hgemm.cpp:311:43: note: in instantiation of function template specialization 'rocwmma::apply_data_layout<rocwmma::col_major, const rocwmma::fragment<rocwmma::matrix_a, 128, 128, 16, _Float16, rocwmma::row_major, rocwmma::IOScheduler::RowMajor2d<128, 2>> &>' requested here
-  311 |     = [](GRFragA const& grFragA) { return apply_data_layout<DataLayoutLds>(grFragA); };
+/opt/rocm/include/hip/amd_detail/host_defines.h:134:10: note: candidate function not viable: call to __host__ function from __device__ function
+  134 |     auto try_add_rvalue_reference(int) -> type_identity<T&&>;
+      |          ^
+/opt/rocm/include/hip/amd_detail/host_defines.h:136:10: note: candidate function not viable: call to __host__ function from __device__ function
+  136 |     auto try_add_rvalue_reference(...) -> type_identity<T>;
+      |          ^
+/opt/rocm/include/hip/amd_detail/host_defines.h:167:15: error: no matching function for call to 'test_implicitly_convertible'
+  167 |      decltype(test_implicitly_convertible<From, To>(0))::value) ||
+      |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/opt/rocm/include/hip/amd_detail/amd_hip_vector_types.h:354:68: note: in instantiation of template class '__hip_internal::is_convertible<HIP_vector_type<double, 8>, double>' requested here
+  354 |                 typename __hip_internal::enable_if<__hip_internal::is_convertible<U, T>::value>::type* = nullptr>
+      |                                                                    ^
+/opt/rocm/include/hip/amd_detail/amd_hip_vector_types.h:355:42: note: while substituting prior template arguments into non-type template parameter [with U = HIP_vector_type<double, 8>]
+  355 |       __HOST_DEVICE__ explicit constexpr HIP_vector_type(U x_) noexcept
+      |                                          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  356 |           : HIP_vector_base<T, rank>{static_cast<T>(x_)} {}
+      |           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/opt/rocm/include/hip/amd_detail/amd_hip_vector_types.h:348:12: note: while substituting deduced template arguments into function template 'HIP_vector_type' [with U = HIP_vector_type<double, 8>, $1 = (no value)]
+  348 |     struct HIP_vector_type : public HIP_vector_base<T, rank> {
+      |            ^
+/home/roc/rocWMMA/library/include/rocwmma/rocwmma.hpp:265:9: note: while declaring the implicit copy constructor for '(anonymous union at /home/roc/rocWMMA/library/include/rocwmma/rocwmma.hpp:265:9)'
+  265 |         union
+      |         ^
+/home/roc/rocWMMA/library/include/rocwmma/rocwmma.hpp:265:9: note: in instantiation of member class 'rocwmma::fragment<rocwmma::matrix_a, 32, 32, 16, double, rocwmma::col_major>::(anonymous union at /home/roc/rocWMMA/library/include/rocwmma/rocwmma.hpp:265:9)' requested here
+/home/roc/rocWMMA/samples/perf_dgemm.cpp:276:43: note: in instantiation of template class 'rocwmma::fragment<rocwmma::matrix_a, 32, 32, 16, double, rocwmma::col_major>' requested here
+  276 |     = [](LRFragA const& lrFragA) { return apply_data_layout<DataLayoutA>(lrFragA); };
       |                                           ^
-In file included from /home/roc/rocWMMA/samples/perf_hgemm.cpp:33:
-In file included from /home/roc/rocWMMA/library/include/rocwmma/rocwmma.hpp:350:
-In file included from /home/roc/rocWMMA/library/include/rocwmma/rocwmma_impl.hpp:30:
-In file included from /home/roc/rocWMMA/library/include/rocwmma/rocwmma_transforms.hpp:30:
-/home/roc/rocWMMA/library/include/rocwmma/rocwmma_transforms_impl.hpp:74:38: error: implicit instantiation of undefined template 'rocwmma::LayoutTransforms_impl::register_layout_transform<rocwmma::RegisterLayout::Storage<rocwmma::MatrixLayout::MatrixCoopLayout<rocwmma::MatrixLayout::ColOrthoInt<128, 16, _Float16, 16, 4>, 4>, rocwmma::detail::DataSpace<rocwmma::row_major>>, rocwmma::RegisterLayout::Storage<rocwmma::MatrixLayout::MatrixCoopLayout<rocwmma::MatrixLayout::ColInlineInt<128, 16, _Float16, 16, 4>, 4>, rocwmma::detail::DataSpace<rocwmma::col_major>>>'
-   74 |                     result.mAccess = register_layout_transform<SrcFragLayout, DstFragLayout>::exec(
-      |                                      ^
-/home/roc/rocWMMA/library/include/rocwmma/rocwmma_transforms_impl.hpp:266:36: note: in instantiation of member function 'rocwmma::detail::ApplyFragmentTransform<rocwmma::fragment<rocwmma::matrix_a, 128, 128, 16, _Float16, rocwmma::row_major, rocwmma::IOScheduler::RowMajor2d<128, 2>>, rocwmma::fragment<rocwmma::matrix_a, 128, 128, 16, _Float16, rocwmma::col_major, rocwmma::IOScheduler::RowMajor2d<128, 2>>>::exec' requested here
-  266 |                 return ApplyXForm::exec(frag);
-      |                                    ^
-/home/roc/rocWMMA/library/include/rocwmma/rocwmma_transforms_impl.hpp:334:79: note: in instantiation of member function 'rocwmma::detail::ApplyDataLayout<rocwmma::fragment<rocwmma::matrix_a, 128, 128, 16, _Float16, rocwmma::row_major, rocwmma::IOScheduler::RowMajor2d<128, 2>>, rocwmma::col_major>::exec' requested here
-  334 |         return detail::template ApplyDataLayout<decay_t<FragT>, DataLayoutT>::exec(
-      |                                                                               ^
-/home/roc/rocWMMA/samples/perf_hgemm.cpp:311:43: note: in instantiation of function template specialization 'rocwmma::apply_data_layout<rocwmma::col_major, const rocwmma::fragment<rocwmma::matrix_a, 128, 128, 16, _Float16, rocwmma::row_major, rocwmma::IOScheduler::RowMajor2d<128, 2>> &>' requested here
-  311 |     = [](GRFragA const& grFragA) { return apply_data_layout<DataLayoutLds>(grFragA); };
-      |                                           ^
-/home/roc/rocWMMA/library/include/rocwmma/internal/layout/register_layout_transforms_impl.hpp:431:16: note: template is declared here
-  431 |         struct register_layout_transform;
-      |                ^
-In file included from /home/roc/rocWMMA/samples/perf_hgemm.cpp:33:
-In file included from /home/roc/rocWMMA/library/include/rocwmma/rocwmma.hpp:350:
-In file included from /home/roc/rocWMMA/library/include/rocwmma/rocwmma_impl.hpp:30:
-In file included from /home/roc/rocWMMA/library/include/rocwmma/rocwmma_transforms.hpp:30:
-/home/roc/rocWMMA/library/include/rocwmma/rocwmma_transforms_impl.hpp:77:21: error: 'decltype(auto)' in return type deduced as 'rocwmma::fragment<rocwmma::matrix_a, 128, 128, 16, _Float16, rocwmma::col_major, rocwmma::IOScheduler::RowMajor2d<128, 2>>' here but deduced as 'const rocwmma::fragment<rocwmma::matrix_a, 128, 128, 16, _Float16, rocwmma::col_major, rocwmma::IOScheduler::RowMajor2d<128, 2>> &' in earlier return statement
-   77 |                     return result;
-      |                     ^
-/home/roc/rocWMMA/samples/perf_hgemm.cpp:314:12: error: no matching function for call to 'apply_data_layout'
-  314 |     return apply_data_layout<DataLayoutLds>(apply_transpose(grFragB));
-      |            ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-/home/roc/rocWMMA/library/include/rocwmma/rocwmma_transforms.hpp:65:49: note: candidate template ignored: substitution failure [with DataLayoutT = DataLayoutLds, FragT = const FragA &]
-   65 |     ROCWMMA_DEVICE static inline decltype(auto) apply_data_layout(FragT&& frag);
-      |                                                 ^
-In file included from /home/roc/rocWMMA/samples/perf_hgemm.cpp:33:
-In file included from /home/roc/rocWMMA/library/include/rocwmma/rocwmma.hpp:29:
-In file included from /home/roc/rocWMMA/library/include/rocwmma/internal/accessors.hpp:29:
-In file included from /home/roc/rocWMMA/library/include/rocwmma/internal/accessors_impl.hpp:31:
-In file included from /home/roc/rocWMMA/library/include/rocwmma/internal/fragment_traits.hpp:30:
-In file included from /home/roc/rocWMMA/library/include/rocwmma/internal/fragment_traits_impl.hpp:30:
-In file included from /home/roc/rocWMMA/library/include/rocwmma/internal/layout/layout.hpp:270:
-In file included from /home/roc/rocWMMA/library/include/rocwmma/internal/layout/matrix_layout_impl.hpp:32:
-In file included from /home/roc/rocWMMA/library/include/rocwmma/internal/layout/layout_traits.hpp:34:
-/home/roc/rocWMMA/library/include/rocwmma/internal/layout/register_layout_traits_impl.hpp:291:19: error: no matching function for call to 'testStorageLayoutIdentity'
-  291 |                 = testStorageLayoutIdentity<Storage<MatrixLayout, DataLayout>>()
-      |                   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-/home/roc/rocWMMA/library/include/rocwmma/internal/layout/register_layout_traits_impl.hpp:393:35: note: in instantiation of static data member 'rocwmma::LayoutTraits_impl::register_layout_derived_traits<rocwmma::RegisterLayout::Storage<rocwmma::MatrixLayout::ColInlineInt<64, 16, _Float16, 16>, rocwmma::detail::DataSpace<rocwmma::col_major>>>::is_valid' requested here
-  393 |                   && (traits_lhs::is_valid == traits_rhs::is_valid)
-      |                                   ^
-/home/roc/rocWMMA/library/include/rocwmma/internal/layout/register_layout_traits_impl.hpp:456:19: note: in instantiation of function template specialization 'rocwmma::LayoutTraits_impl::testCompatibleRegisterParams<rocwmma::RegisterLayout::Storage<rocwmma::MatrixLayout::ColInlineInt<64, 16, _Float16, 16>, rocwmma::detail::DataSpace<rocwmma::col_major>>, rocwmma::RegisterLayout::Storage<rocwmma::MatrixLayout::ColOrthoInt<64, 16, _Float16, 16>, rocwmma::detail::DataSpace<rocwmma::row_major>>>' requested here
-  456 |                 = testCompatibleRegisterParams<RegisterLayoutLhs, RegisterLayoutRhs>();
-      |                   ^
-/home/roc/rocWMMA/library/include/rocwmma/internal/layout/register_layout_traits_impl.hpp:573:19: note: in instantiation of function template specialization 'rocwmma::LayoutTraits_impl::testRegisterLayoutSame<rocwmma::RegisterLayout::Storage<rocwmma::MatrixLayout::ColInlineInt<64, 16, _Float16, 16>, rocwmma::detail::DataSpace<rocwmma::col_major>>, rocwmma::RegisterLayout::Storage<rocwmma::MatrixLayout::ColOrthoInt<64, 16, _Float16, 16>, rocwmma::detail::DataSpace<rocwmma::row_major>>>' requested here
-  573 |                   testRegisterLayoutSame<RegisterLayoutLhs, RegisterLayoutRhs>()>
-      |                   ^
-/home/roc/rocWMMA/library/include/rocwmma/internal/layout/layout_traits.hpp:51:36: note: in instantiation of template class 'rocwmma::LayoutTraits_impl::is_layout_same<rocwmma::RegisterLayout::Storage<rocwmma::MatrixLayout::ColInlineInt<64, 16, _Float16, 16>, rocwmma::detail::DataSpace<rocwmma::col_major>>, rocwmma::RegisterLayout::Storage<rocwmma::MatrixLayout::ColOrthoInt<64, 16, _Float16, 16>, rocwmma::detail::DataSpace<rocwmma::row_major>>>' requested here
-   51 |     struct is_layout_same : public LayoutTraits_impl::is_layout_same<LhsLayout, RhsLayout>
-      |                                    ^
-/home/roc/rocWMMA/library/include/rocwmma/internal/layout/layout_traits.hpp:61:53: note: in instantiation of template class 'rocwmma::is_layout_same<rocwmma::RegisterLayout::Storage<rocwmma::MatrixLayout::ColInlineInt<64, 16, _Float16, 16>, rocwmma::detail::DataSpace<rocwmma::col_major>>, rocwmma::RegisterLayout::Storage<rocwmma::MatrixLayout::ColOrthoInt<64, 16, _Float16, 16>, rocwmma::detail::DataSpace<rocwmma::row_major>>>' requested here
-   61 |     constexpr static inline bool is_layout_same_v = is_layout_same<LhsLayout, RhsLayout>::value;
-      |                                                     ^
-/home/roc/rocWMMA/library/include/rocwmma/rocwmma_transforms_impl.hpp:57:35: note: in instantiation of variable template specialization 'rocwmma::is_layout_same_v<rocwmma::RegisterLayout::Storage<rocwmma::MatrixLayout::ColInlineInt<64, 16, _Float16, 16>, rocwmma::detail::DataSpace<rocwmma::col_major>>, rocwmma::RegisterLayout::Storage<rocwmma::MatrixLayout::ColOrthoInt<64, 16, _Float16, 16>, rocwmma::detail::DataSpace<rocwmma::row_major>>>' requested here
-   57 |                 else if constexpr(is_layout_same_v<SrcFragLayout, DstFragLayout>)
-      |                                   ^
-/home/roc/rocWMMA/library/include/rocwmma/rocwmma_transforms_impl.hpp:266:36: note: in instantiation of member function 'rocwmma::detail::ApplyFragmentTransform<rocwmma::fragment<rocwmma::matrix_a, 64, 64, 16, _Float16, rocwmma::col_major>, rocwmma::fragment<rocwmma::matrix_a, 64, 64, 16, _Float16, rocwmma::row_major>>::exec' requested here
-  266 |                 return ApplyXForm::exec(frag);
-      |                                    ^
-/home/roc/rocWMMA/library/include/rocwmma/rocwmma_transforms_impl.hpp:334:79: note: in instantiation of member function 'rocwmma::detail::ApplyDataLayout<rocwmma::fragment<rocwmma::matrix_a, 64, 64, 16, _Float16, rocwmma::col_major>, rocwmma::row_major>::exec' requested here
-  334 |         return detail::template ApplyDataLayout<decay_t<FragT>, DataLayoutT>::exec(
-      |                                                                               ^
-/home/roc/rocWMMA/samples/perf_hgemm.cpp:325:43: note: in instantiation of function template specialization 'rocwmma::apply_data_layout<rocwmma::row_major, const rocwmma::fragment<rocwmma::matrix_a, 64, 64, 16, _Float16, rocwmma::col_major> &>' requested here
-  325 |     = [](LRFragA const& lrFragA) { return apply_data_layout<DataLayoutA>(lrFragA); };
-      |                                           ^
-/home/roc/rocWMMA/library/include/rocwmma/internal/layout/register_layout_traits_impl.hpp:128:46: note: candidate function not viable: call to __device__ function from __host__ function
-  128 |         ROCWMMA_DEVICE constexpr static bool testStorageLayoutIdentity()
-      |                                              ^
-/home/roc/rocWMMA/library/include/rocwmma/internal/layout/register_layout_traits_impl.hpp:455:28: error: constexpr variable 'TestCompatibleParams' must be initialized by a constant expression
-  455 |             constexpr bool TestCompatibleParams
-      |                            ^
-  456 |                 = testCompatibleRegisterParams<RegisterLayoutLhs, RegisterLayoutRhs>();
-      |                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-/home/roc/rocWMMA/library/include/rocwmma/internal/layout/register_layout_traits_impl.hpp:573:19: note: in instantiation of function template specialization 'rocwmma::LayoutTraits_impl::testRegisterLayoutSame<rocwmma::RegisterLayout::Storage<rocwmma::MatrixLayout::ColInlineInt<64, 16, _Float16, 16>, rocwmma::detail::DataSpace<rocwmma::col_major>>, rocwmma::RegisterLayout::Storage<rocwmma::MatrixLayout::ColOrthoInt<64, 16, _Float16, 16>, rocwmma::detail::DataSpace<rocwmma::row_major>>>' requested here
-  573 |                   testRegisterLayoutSame<RegisterLayoutLhs, RegisterLayoutRhs>()>
-      |                   ^
-/home/roc/rocWMMA/library/include/rocwmma/internal/layout/layout_traits.hpp:51:36: note: in instantiation of template class 'rocwmma::LayoutTraits_impl::is_layout_same<rocwmma::RegisterLayout::Storage<rocwmma::MatrixLayout::ColInlineInt<64, 16, _Float16, 16>, rocwmma::detail::DataSpace<rocwmma::col_major>>, rocwmma::RegisterLayout::Storage<rocwmma::MatrixLayout::ColOrthoInt<64, 16, _Float16, 16>, rocwmma::detail::DataSpace<rocwmma::row_major>>>' requested here
-   51 |     struct is_layout_same : public LayoutTraits_impl::is_layout_same<LhsLayout, RhsLayout>
-      |                                    ^
-/home/roc/rocWMMA/library/include/rocwmma/internal/layout/layout_traits.hpp:61:53: note: in instantiation of template class 'rocwmma::is_layout_same<rocwmma::RegisterLayout::Storage<rocwmma::MatrixLayout::ColInlineInt<64, 16, _Float16, 16>, rocwmma::detail::DataSpace<rocwmma::col_major>>, rocwmma::RegisterLayout::Storage<rocwmma::MatrixLayout::ColOrthoInt<64, 16, _Float16, 16>, rocwmma::detail::DataSpace<rocwmma::row_major>>>' requested here
-   61 |     constexpr static inline bool is_layout_same_v = is_layout_same<LhsLayout, RhsLayout>::value;
-      |                                                     ^
-/home/roc/rocWMMA/library/include/rocwmma/rocwmma_transforms_impl.hpp:57:35: note: in instantiation of variable template specialization 'rocwmma::is_layout_same_v<rocwmma::RegisterLayout::Storage<rocwmma::MatrixLayout::ColInlineInt<64, 16, _Float16, 16>, rocwmma::detail::DataSpace<rocwmma::col_major>>, rocwmma::RegisterLayout::Storage<rocwmma::MatrixLayout::ColOrthoInt<64, 16, _Float16, 16>, rocwmma::detail::DataSpace<rocwmma::row_major>>>' requested here
-   57 |                 else if constexpr(is_layout_same_v<SrcFragLayout, DstFragLayout>)
-      |                                   ^
-/home/roc/rocWMMA/library/include/rocwmma/rocwmma_transforms_impl.hpp:266:36: note: in instantiation of member function 'rocwmma::detail::ApplyFragmentTransform<rocwmma::fragment<rocwmma::matrix_a, 64, 64, 16, _Float16, rocwmma::col_major>, rocwmma::fragment<rocwmma::matrix_a, 64, 64, 16, _Float16, rocwmma::row_major>>::exec' requested here
-  266 |                 return ApplyXForm::exec(frag);
-      |                                    ^
-/home/roc/rocWMMA/library/include/rocwmma/rocwmma_transforms_impl.hpp:334:79: note: in instantiation of member function 'rocwmma::detail::ApplyDataLayout<rocwmma::fragment<rocwmma::matrix_a, 64, 64, 16, _Float16, rocwmma::col_major>, rocwmma::row_major>::exec' requested here
-  334 |         return detail::template ApplyDataLayout<decay_t<FragT>, DataLayoutT>::exec(
-      |                                                                               ^
-/home/roc/rocWMMA/samples/perf_hgemm.cpp:325:43: note: in instantiation of function template specialization 'rocwmma::apply_data_layout<rocwmma::row_major, const rocwmma::fragment<rocwmma::matrix_a, 64, 64, 16, _Float16, rocwmma::col_major> &>' requested here
-  325 |     = [](LRFragA const& lrFragA) { return apply_data_layout<DataLayoutA>(lrFragA); };
-      |                                           ^
-In file included from /home/roc/rocWMMA/samples/perf_hgemm.cpp:33:
-In file included from /home/roc/rocWMMA/library/include/rocwmma/rocwmma.hpp:29:
-In file included from /home/roc/rocWMMA/library/include/rocwmma/internal/accessors.hpp:29:
-In file included from /home/roc/rocWMMA/library/include/rocwmma/internal/accessors_impl.hpp:31:
-In file included from /home/roc/rocWMMA/library/include/rocwmma/internal/fragment_traits.hpp:30:
-In file included from /home/roc/rocWMMA/library/include/rocwmma/internal/fragment_traits_impl.hpp:30:
-In file included from /home/roc/rocWMMA/library/include/rocwmma/internal/layout/layout.hpp:270:
-In file included from /home/roc/rocWMMA/library/include/rocwmma/internal/layout/matrix_layout_impl.hpp:32:
-In file included from /home/roc/rocWMMA/library/include/rocwmma/internal/layout/layout_traits.hpp:34:
-/home/roc/rocWMMA/library/include/rocwmma/internal/layout/register_layout_traits_impl.hpp:573:19: error: non-type template argument is not a constant expression
-  573 |                   testRegisterLayoutSame<RegisterLayoutLhs, RegisterLayoutRhs>()>
-      |                   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-/home/roc/rocWMMA/library/include/rocwmma/internal/layout/layout_traits.hpp:51:36: note: in instantiation of template class 'rocwmma::LayoutTraits_impl::is_layout_same<rocwmma::RegisterLayout::Storage<rocwmma::MatrixLayout::ColInlineInt<64, 16, _Float16, 16>, rocwmma::detail::DataSpace<rocwmma::col_major>>, rocwmma::RegisterLayout::Storage<rocwmma::MatrixLayout::ColOrthoInt<64, 16, _Float16, 16>, rocwmma::detail::DataSpace<rocwmma::row_major>>>' requested here
-   51 |     struct is_layout_same : public LayoutTraits_impl::is_layout_same<LhsLayout, RhsLayout>
-      |                                    ^
-/home/roc/rocWMMA/library/include/rocwmma/internal/layout/layout_traits.hpp:61:53: note: in instantiation of template class 'rocwmma::is_layout_same<rocwmma::RegisterLayout::Storage<rocwmma::MatrixLayout::ColInlineInt<64, 16, _Float16, 16>, rocwmma::detail::DataSpace<rocwmma::col_major>>, rocwmma::RegisterLayout::Storage<rocwmma::MatrixLayout::ColOrthoInt<64, 16, _Float16, 16>, rocwmma::detail::DataSpace<rocwmma::row_major>>>' requested here
-   61 |     constexpr static inline bool is_layout_same_v = is_layout_same<LhsLayout, RhsLayout>::value;
-      |                                                     ^
-/home/roc/rocWMMA/library/include/rocwmma/rocwmma_transforms_impl.hpp:57:35: note: in instantiation of variable template specialization 'rocwmma::is_layout_same_v<rocwmma::RegisterLayout::Storage<rocwmma::MatrixLayout::ColInlineInt<64, 16, _Float16, 16>, rocwmma::detail::DataSpace<rocwmma::col_major>>, rocwmma::RegisterLayout::Storage<rocwmma::MatrixLayout::ColOrthoInt<64, 16, _Float16, 16>, rocwmma::detail::DataSpace<rocwmma::row_major>>>' requested here
-   57 |                 else if constexpr(is_layout_same_v<SrcFragLayout, DstFragLayout>)
-      |                                   ^
-/home/roc/rocWMMA/library/include/rocwmma/rocwmma_transforms_impl.hpp:266:36: note: in instantiation of member function 'rocwmma::detail::ApplyFragmentTransform<rocwmma::fragment<rocwmma::matrix_a, 64, 64, 16, _Float16, rocwmma::col_major>, rocwmma::fragment<rocwmma::matrix_a, 64, 64, 16, _Float16, rocwmma::row_major>>::exec' requested here
-  266 |                 return ApplyXForm::exec(frag);
-      |                                    ^
-/home/roc/rocWMMA/library/include/rocwmma/rocwmma_transforms_impl.hpp:334:79: note: in instantiation of member function 'rocwmma::detail::ApplyDataLayout<rocwmma::fragment<rocwmma::matrix_a, 64, 64, 16, _Float16, rocwmma::col_major>, rocwmma::row_major>::exec' requested here
-  334 |         return detail::template ApplyDataLayout<decay_t<FragT>, DataLayoutT>::exec(
-      |                                                                               ^
-/home/roc/rocWMMA/samples/perf_hgemm.cpp:325:43: note: in instantiation of function template specialization 'rocwmma::apply_data_layout<rocwmma::row_major, const rocwmma::fragment<rocwmma::matrix_a, 64, 64, 16, _Float16, rocwmma::col_major> &>' requested here
-  325 |     = [](LRFragA const& lrFragA) { return apply_data_layout<DataLayoutA>(lrFragA); };
-      |                                           ^
-In file included from /home/roc/rocWMMA/samples/perf_hgemm.cpp:33:
-In file included from /home/roc/rocWMMA/library/include/rocwmma/rocwmma.hpp:350:
-In file included from /home/roc/rocWMMA/library/include/rocwmma/rocwmma_impl.hpp:30:
-In file included from /home/roc/rocWMMA/library/include/rocwmma/rocwmma_transforms.hpp:30:
-/home/roc/rocWMMA/library/include/rocwmma/rocwmma_transforms_impl.hpp:57:35: error: reference to __host__ variable 'is_layout_same_v<rocwmma::RegisterLayout::Storage<rocwmma::MatrixLayout::ColInlineInt<64, 16, _Float16, 16>, rocwmma::detail::DataSpace<rocwmma::col_major>>, rocwmma::RegisterLayout::Storage<rocwmma::MatrixLayout::ColOrthoInt<64, 16, _Float16, 16>, rocwmma::detail::DataSpace<rocwmma::row_major>>>' in __device__ function
-   57 |                 else if constexpr(is_layout_same_v<SrcFragLayout, DstFragLayout>)
-      |                                   ^
-/home/roc/rocWMMA/library/include/rocwmma/rocwmma_transforms_impl.hpp:266:36: note: in instantiation of member function 'rocwmma::detail::ApplyFragmentTransform<rocwmma::fragment<rocwmma::matrix_a, 64, 64, 16, _Float16, rocwmma::col_major>, rocwmma::fragment<rocwmma::matrix_a, 64, 64, 16, _Float16, rocwmma::row_major>>::exec' requested here
-  266 |                 return ApplyXForm::exec(frag);
-      |                                    ^
-/home/roc/rocWMMA/library/include/rocwmma/rocwmma_transforms_impl.hpp:334:79: note: in instantiation of member function 'rocwmma::detail::ApplyDataLayout<rocwmma::fragment<rocwmma::matrix_a, 64, 64, 16, _Float16, rocwmma::col_major>, rocwmma::row_major>::exec' requested here
-  334 |         return detail::template ApplyDataLayout<decay_t<FragT>, DataLayoutT>::exec(
-      |                                                                               ^
-/home/roc/rocWMMA/samples/perf_hgemm.cpp:325:43: note: in instantiation of function template specialization 'rocwmma::apply_data_layout<rocwmma::row_major, const rocwmma::fragment<rocwmma::matrix_a, 64, 64, 16, _Float16, rocwmma::col_major> &>' requested here
-  325 |     = [](LRFragA const& lrFragA) { return apply_data_layout<DataLayoutA>(lrFragA); };
-      |                                           ^
-/home/roc/rocWMMA/library/include/rocwmma/internal/layout/layout_traits.hpp:61:34: note: const variable cannot be emitted on device side due to dynamic initialization
-   61 |     constexpr static inline bool is_layout_same_v = is_layout_same<LhsLayout, RhsLayout>::value;
-      |                                  ^
-In file included from /home/roc/rocWMMA/samples/perf_hgemm.cpp:33:
-In file included from /home/roc/rocWMMA/library/include/rocwmma/rocwmma.hpp:29:
-In file included from /home/roc/rocWMMA/library/include/rocwmma/internal/accessors.hpp:29:
-In file included from /home/roc/rocWMMA/library/include/rocwmma/internal/accessors_impl.hpp:31:
-In file included from /home/roc/rocWMMA/library/include/rocwmma/internal/fragment_traits.hpp:30:
-In file included from /home/roc/rocWMMA/library/include/rocwmma/internal/fragment_traits_impl.hpp:30:
-In file included from /home/roc/rocWMMA/library/include/rocwmma/internal/layout/layout.hpp:270:
-In file included from /home/roc/rocWMMA/library/include/rocwmma/internal/layout/matrix_layout_impl.hpp:32:
-In file included from /home/roc/rocWMMA/library/include/rocwmma/internal/layout/layout_traits.hpp:34:
-/home/roc/rocWMMA/library/include/rocwmma/internal/layout/register_layout_traits_impl.hpp:497:28: error: constexpr variable 'TestNotSame' must be initialized by a constant expression
-  497 |             constexpr bool TestNotSame
-      |                            ^
-  498 |                 = !testRegisterLayoutSame<RegisterLayoutLhs, RegisterLayoutRhs>();
-      |                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-/home/roc/rocWMMA/library/include/rocwmma/internal/layout/register_layout_traits_impl.hpp:585:19: note: in instantiation of function template specialization 'rocwmma::LayoutTraits_impl::testRegisterLayoutOrthogonal<rocwmma::RegisterLayout::Storage<rocwmma::MatrixLayout::ColInlineInt<64, 16, _Float16, 16>, rocwmma::detail::DataSpace<rocwmma::col_major>>, rocwmma::RegisterLayout::Storage<rocwmma::MatrixLayout::ColOrthoInt<64, 16, _Float16, 16>, rocwmma::detail::DataSpace<rocwmma::row_major>>>' requested here
-  585 |                   testRegisterLayoutOrthogonal<RegisterLayoutLhs, RegisterLayoutRhs>()>
-      |                   ^
-/home/roc/rocWMMA/library/include/rocwmma/internal/layout/layout_traits.hpp:75:18: note: in instantiation of template class 'rocwmma::LayoutTraits_impl::is_layout_orthogonal<rocwmma::RegisterLayout::Storage<rocwmma::MatrixLayout::ColInlineInt<64, 16, _Float16, 16>, rocwmma::detail::DataSpace<rocwmma::col_major>>, rocwmma::RegisterLayout::Storage<rocwmma::MatrixLayout::ColOrthoInt<64, 16, _Float16, 16>, rocwmma::detail::DataSpace<rocwmma::row_major>>>' requested here
-   75 |         : public LayoutTraits_impl::is_layout_orthogonal<LhsLayout, RhsLayout>
-      |                  ^
-/home/roc/rocWMMA/library/include/rocwmma/internal/layout/layout_traits.hpp:86:11: note: in instantiation of template class 'rocwmma::is_layout_orthogonal<rocwmma::RegisterLayout::Storage<rocwmma::MatrixLayout::ColInlineInt<64, 16, _Float16, 16>, rocwmma::detail::DataSpace<rocwmma::col_major>>, rocwmma::RegisterLayout::Storage<rocwmma::MatrixLayout::ColOrthoInt<64, 16, _Float16, 16>, rocwmma::detail::DataSpace<rocwmma::row_major>>>' requested here
-   86 |         = is_layout_orthogonal<LhsLayout, RhsLayout>::value;
-      |           ^
-/home/roc/rocWMMA/library/include/rocwmma/internal/layout/register_layout_transforms_impl.hpp:458:115: note: in instantiation of variable template specialization 'rocwmma::is_layout_orthogonal_v<rocwmma::RegisterLayout::Storage<rocwmma::MatrixLayout::ColInlineInt<64, 16, _Float16, 16>, rocwmma::detail::DataSpace<rocwmma::col_major>>, rocwmma::RegisterLayout::Storage<rocwmma::MatrixLayout::ColOrthoInt<64, 16, _Float16, 16>, rocwmma::detail::DataSpace<rocwmma::row_major>>>' requested here
-  458 |                     RegisterLayoutRhs> && (!traits_lhs::is_register_layout || !traits_rhs::is_register_layout || !is_layout_orthogonal_v<RegisterLayoutLhs, RegisterLayoutRhs>)>>
-      |                                                                                                                   ^
-/home/roc/rocWMMA/library/include/rocwmma/rocwmma_transforms_impl.hpp:74:38: note: during template argument deduction for class template partial specialization 'register_layout_transform<RegisterLayoutLhs, RegisterLayoutRhs, enable_if_t<!is_layout_same_v<RegisterLayoutLhs, RegisterLayoutRhs> && (!register_layout_traits<RegisterLayoutLhs>::is_register_layout || !register_layout_traits<RegisterLayoutRhs>::is_register_layout || !is_layout_orthogonal_v<RegisterLayoutLhs, RegisterLayoutRhs>)>>' [with RegisterLayoutLhs = rocwmma::RegisterLayout::Storage<rocwmma::MatrixLayout::ColInlineInt<64, 16, _Float16, 16>, rocwmma::detail::DataSpace<rocwmma::col_major>>, RegisterLayoutRhs = rocwmma::RegisterLayout::Storage<rocwmma::MatrixLayout::ColOrthoInt<64, 16, _Float16, 16>, rocwmma::detail::DataSpace<rocwmma::row_major>>]
-   74 |                     result.mAccess = register_layout_transform<SrcFragLayout, DstFragLayout>::exec(
-      |                                      ^
-/home/roc/rocWMMA/library/include/rocwmma/rocwmma_transforms_impl.hpp:74:38: note: in instantiation of template class 'rocwmma::LayoutTransforms_impl::register_layout_transform<rocwmma::RegisterLayout::Storage<rocwmma::MatrixLayout::ColInlineInt<64, 16, _Float16, 16>, rocwmma::detail::DataSpace<rocwmma::col_major>>, rocwmma::RegisterLayout::Storage<rocwmma::MatrixLayout::ColOrthoInt<64, 16, _Float16, 16>, rocwmma::detail::DataSpace<rocwmma::row_major>>>' requested here
-/home/roc/rocWMMA/library/include/rocwmma/rocwmma_transforms_impl.hpp:266:36: note: in instantiation of member function 'rocwmma::detail::ApplyFragmentTransform<rocwmma::fragment<rocwmma::matrix_a, 64, 64, 16, _Float16, rocwmma::col_major>, rocwmma::fragment<rocwmma::matrix_a, 64, 64, 16, _Float16, rocwmma::row_major>>::exec' requested here
-  266 |                 return ApplyXForm::exec(frag);
-      |                                    ^
-/home/roc/rocWMMA/library/include/rocwmma/rocwmma_transforms_impl.hpp:334:79: note: in instantiation of member function 'rocwmma::detail::ApplyDataLayout<rocwmma::fragment<rocwmma::matrix_a, 64, 64, 16, _Float16, rocwmma::col_major>, rocwmma::row_major>::exec' requested here
-  334 |         return detail::template ApplyDataLayout<decay_t<FragT>, DataLayoutT>::exec(
-      |                                                                               ^
-/home/roc/rocWMMA/samples/perf_hgemm.cpp:325:43: note: in instantiation of function template specialization 'rocwmma::apply_data_layout<rocwmma::row_major, const rocwmma::fragment<rocwmma::matrix_a, 64, 64, 16, _Float16, rocwmma::col_major> &>' requested here
-  325 |     = [](LRFragA const& lrFragA) { return apply_data_layout<DataLayoutA>(lrFragA); };
-      |                                           ^
-In file included from /home/roc/rocWMMA/samples/perf_hgemm.cpp:33:
-In file included from /home/roc/rocWMMA/library/include/rocwmma/rocwmma.hpp:29:
-In file included from /home/roc/rocWMMA/library/include/rocwmma/internal/accessors.hpp:29:
-In file included from /home/roc/rocWMMA/library/include/rocwmma/internal/accessors_impl.hpp:31:
-In file included from /home/roc/rocWMMA/library/include/rocwmma/internal/fragment_traits.hpp:30:
-In file included from /home/roc/rocWMMA/library/include/rocwmma/internal/fragment_traits_impl.hpp:30:
-In file included from /home/roc/rocWMMA/library/include/rocwmma/internal/layout/layout.hpp:270:
-In file included from /home/roc/rocWMMA/library/include/rocwmma/internal/layout/matrix_layout_impl.hpp:32:
-In file included from /home/roc/rocWMMA/library/include/rocwmma/internal/layout/layout_traits.hpp:34:
-/home/roc/rocWMMA/library/include/rocwmma/internal/layout/register_layout_traits_impl.hpp:500:28: error: constexpr variable 'TestCompatibleParams' must be initialized by a constant expression
-  500 |             constexpr bool TestCompatibleParams
-      |                            ^
-  501 |                 = testCompatibleRegisterParams<RegisterLayoutLhs, RegisterLayoutRhs>();
-      |                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-/home/roc/rocWMMA/library/include/rocwmma/internal/layout/register_layout_traits_impl.hpp:585:19: error: non-type template argument is not a constant expression
-  585 |                   testRegisterLayoutOrthogonal<RegisterLayoutLhs, RegisterLayoutRhs>()>
-      |                   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-/home/roc/rocWMMA/library/include/rocwmma/internal/layout/layout_traits.hpp:75:18: note: in instantiation of template class 'rocwmma::LayoutTraits_impl::is_layout_orthogonal<rocwmma::RegisterLayout::Storage<rocwmma::MatrixLayout::ColInlineInt<64, 16, _Float16, 16>, rocwmma::detail::DataSpace<rocwmma::col_major>>, rocwmma::RegisterLayout::Storage<rocwmma::MatrixLayout::ColOrthoInt<64, 16, _Float16, 16>, rocwmma::detail::DataSpace<rocwmma::row_major>>>' requested here
-   75 |         : public LayoutTraits_impl::is_layout_orthogonal<LhsLayout, RhsLayout>
-      |                  ^
-/home/roc/rocWMMA/library/include/rocwmma/internal/layout/layout_traits.hpp:86:11: note: in instantiation of template class 'rocwmma::is_layout_orthogonal<rocwmma::RegisterLayout::Storage<rocwmma::MatrixLayout::ColInlineInt<64, 16, _Float16, 16>, rocwmma::detail::DataSpace<rocwmma::col_major>>, rocwmma::RegisterLayout::Storage<rocwmma::MatrixLayout::ColOrthoInt<64, 16, _Float16, 16>, rocwmma::detail::DataSpace<rocwmma::row_major>>>' requested here
-   86 |         = is_layout_orthogonal<LhsLayout, RhsLayout>::value;
-      |           ^
-/home/roc/rocWMMA/library/include/rocwmma/internal/layout/register_layout_transforms_impl.hpp:458:115: note: in instantiation of variable template specialization 'rocwmma::is_layout_orthogonal_v<rocwmma::RegisterLayout::Storage<rocwmma::MatrixLayout::ColInlineInt<64, 16, _Float16, 16>, rocwmma::detail::DataSpace<rocwmma::col_major>>, rocwmma::RegisterLayout::Storage<rocwmma::MatrixLayout::ColOrthoInt<64, 16, _Float16, 16>, rocwmma::detail::DataSpace<rocwmma::row_major>>>' requested here
-  458 |                     RegisterLayoutRhs> && (!traits_lhs::is_register_layout || !traits_rhs::is_register_layout || !is_layout_orthogonal_v<RegisterLayoutLhs, RegisterLayoutRhs>)>>
-      |                                                                                                                   ^
-/home/roc/rocWMMA/library/include/rocwmma/rocwmma_transforms_impl.hpp:74:38: note: during template argument deduction for class template partial specialization 'register_layout_transform<RegisterLayoutLhs, RegisterLayoutRhs, enable_if_t<!is_layout_same_v<RegisterLayoutLhs, RegisterLayoutRhs> && (!register_layout_traits<RegisterLayoutLhs>::is_register_layout || !register_layout_traits<RegisterLayoutRhs>::is_register_layout || !is_layout_orthogonal_v<RegisterLayoutLhs, RegisterLayoutRhs>)>>' [with RegisterLayoutLhs = rocwmma::RegisterLayout::Storage<rocwmma::MatrixLayout::ColInlineInt<64, 16, _Float16, 16>, rocwmma::detail::DataSpace<rocwmma::col_major>>, RegisterLayoutRhs = rocwmma::RegisterLayout::Storage<rocwmma::MatrixLayout::ColOrthoInt<64, 16, _Float16, 16>, rocwmma::detail::DataSpace<rocwmma::row_major>>]
-   74 |                     result.mAccess = register_layout_transform<SrcFragLayout, DstFragLayout>::exec(
-      |                                      ^
-/home/roc/rocWMMA/library/include/rocwmma/rocwmma_transforms_impl.hpp:74:38: note: in instantiation of template class 'rocwmma::LayoutTransforms_impl::register_layout_transform<rocwmma::RegisterLayout::Storage<rocwmma::MatrixLayout::ColInlineInt<64, 16, _Float16, 16>, rocwmma::detail::DataSpace<rocwmma::col_major>>, rocwmma::RegisterLayout::Storage<rocwmma::MatrixLayout::ColOrthoInt<64, 16, _Float16, 16>, rocwmma::detail::DataSpace<rocwmma::row_major>>>' requested here
-/home/roc/rocWMMA/library/include/rocwmma/rocwmma_transforms_impl.hpp:266:36: note: in instantiation of member function 'rocwmma::detail::ApplyFragmentTransform<rocwmma::fragment<rocwmma::matrix_a, 64, 64, 16, _Float16, rocwmma::col_major>, rocwmma::fragment<rocwmma::matrix_a, 64, 64, 16, _Float16, rocwmma::row_major>>::exec' requested here
-  266 |                 return ApplyXForm::exec(frag);
-      |                                    ^
-/home/roc/rocWMMA/library/include/rocwmma/rocwmma_transforms_impl.hpp:334:79: note: in instantiation of member function 'rocwmma::detail::ApplyDataLayout<rocwmma::fragment<rocwmma::matrix_a, 64, 64, 16, _Float16, rocwmma::col_major>, rocwmma::row_major>::exec' requested here
-  334 |         return detail::template ApplyDataLayout<decay_t<FragT>, DataLayoutT>::exec(
-      |                                                                               ^
-/home/roc/rocWMMA/samples/perf_hgemm.cpp:325:43: note: in instantiation of function template specialization 'rocwmma::apply_data_layout<rocwmma::row_major, const rocwmma::fragment<rocwmma::matrix_a, 64, 64, 16, _Float16, rocwmma::col_major> &>' requested here
-  325 |     = [](LRFragA const& lrFragA) { return apply_data_layout<DataLayoutA>(lrFragA); };
-      |                                           ^
-In file included from /home/roc/rocWMMA/samples/perf_hgemm.cpp:33:
-In file included from /home/roc/rocWMMA/library/include/rocwmma/rocwmma.hpp:350:
-In file included from /home/roc/rocWMMA/library/include/rocwmma/rocwmma_impl.hpp:30:
-In file included from /home/roc/rocWMMA/library/include/rocwmma/rocwmma_transforms.hpp:30:
-/home/roc/rocWMMA/library/include/rocwmma/rocwmma_transforms_impl.hpp:74:38: error: implicit instantiation of undefined template 'rocwmma::LayoutTransforms_impl::register_layout_transform<rocwmma::RegisterLayout::Storage<rocwmma::MatrixLayout::ColInlineInt<64, 16, _Float16, 16>, rocwmma::detail::DataSpace<rocwmma::col_major>>, rocwmma::RegisterLayout::Storage<rocwmma::MatrixLayout::ColOrthoInt<64, 16, _Float16, 16>, rocwmma::detail::DataSpace<rocwmma::row_major>>>'
-   74 |                     result.mAccess = register_layout_transform<SrcFragLayout, DstFragLayout>::exec(
-      |                                      ^
-/home/roc/rocWMMA/library/include/rocwmma/rocwmma_transforms_impl.hpp:266:36: note: in instantiation of member function 'rocwmma::detail::ApplyFragmentTransform<rocwmma::fragment<rocwmma::matrix_a, 64, 64, 16, _Float16, rocwmma::col_major>, rocwmma::fragment<rocwmma::matrix_a, 64, 64, 16, _Float16, rocwmma::row_major>>::exec' requested here
-  266 |                 return ApplyXForm::exec(frag);
-      |                                    ^
-/home/roc/rocWMMA/library/include/rocwmma/rocwmma_transforms_impl.hpp:334:79: note: in instantiation of member function 'rocwmma::detail::ApplyDataLayout<rocwmma::fragment<rocwmma::matrix_a, 64, 64, 16, _Float16, rocwmma::col_major>, rocwmma::row_major>::exec' requested here
-  334 |         return detail::template ApplyDataLayout<decay_t<FragT>, DataLayoutT>::exec(
-      |                                                                               ^
-/home/roc/rocWMMA/samples/perf_hgemm.cpp:325:43: note: in instantiation of function template specialization 'rocwmma::apply_data_layout<rocwmma::row_major, const rocwmma::fragment<rocwmma::matrix_a, 64, 64, 16, _Float16, rocwmma::col_major> &>' requested here
-  325 |     = [](LRFragA const& lrFragA) { return apply_data_layout<DataLayoutA>(lrFragA); };
-      |                                           ^
-/home/roc/rocWMMA/library/include/rocwmma/internal/layout/register_layout_transforms_impl.hpp:431:16: note: template is declared here
-  431 |         struct register_layout_transform;
-      |                ^
-In file included from /home/roc/rocWMMA/samples/perf_hgemm.cpp:33:
-In file included from /home/roc/rocWMMA/library/include/rocwmma/rocwmma.hpp:350:
-In file included from /home/roc/rocWMMA/library/include/rocwmma/rocwmma_impl.hpp:30:
-In file included from /home/roc/rocWMMA/library/include/rocwmma/rocwmma_transforms.hpp:30:
-/home/roc/rocWMMA/library/include/rocwmma/rocwmma_transforms_impl.hpp:77:21: error: 'decltype(auto)' in return type deduced as 'rocwmma::fragment<rocwmma::matrix_a, 64, 64, 16, _Float16, rocwmma::row_major>' here but deduced as 'const rocwmma::fragment<rocwmma::matrix_a, 64, 64, 16, _Float16, rocwmma::row_major> &' in earlier return statement
-   77 |                     return result;
-      |                     ^
-fatal error: too many errors emitted, stopping now [-ferror-limit=]
-20 errors generated when compiling for gfx942.
-gmake[2]: *** [samples/CMakeFiles/perf_hgemm.dir/build.make:79: samples/CMakeFiles/perf_hgemm.dir/perf_hgemm.cpp.o] Error 1
-gmake[1]: *** [CMakeFiles/Makefile2:145: samples/CMakeFiles/perf_hgemm.dir/all] Error 2
+/opt/rocm/include/hip/amd_detail/host_defines.h:150:10: note: candidate template ignored: substitution failure [with From = HIP_vector_type<double, 8>, To = double]: no matching function for call to 'declval'
+  150 |     auto test_implicitly_convertible(int) -> decltype(
+      |          ^
+  151 |         void(declval<void(&)(To)>()(declval<From>())), true_type{});
+      |                                     ~~~~~~~
+/opt/rocm/include/hip/amd_detail/host_defines.h:154:10: note: candidate function not viable: call to __host__ function from __device__ function
+  154 |     auto test_implicitly_convertible(...) -> false_type;
+      |          ^
+6 errors generated when compiling for gfx942.
+gmake[2]: *** [samples/CMakeFiles/perf_dgemm.dir/build.make:79: samples/CMakeFiles/perf_dgemm.dir/perf_dgemm.cpp.o] Error 1
+gmake[1]: *** [CMakeFiles/Makefile2:225: samples/CMakeFiles/perf_dgemm.dir/all] Error 2
 gmake: *** [Makefile:166: all] Error 2
